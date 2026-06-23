@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read The Room — Season 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0917; --bg2:#120e26; --panel:#1a1440; --panel2:#221a52;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --amber:#ffae57; --amber-hot:#ff8a2b; --cyan:#46e3cb; --magenta:#ff5c93;
+  --violet:#9b8cff; --text:#f3ecdd; --muted:#9b93bd; --muted2:#6f6794;
+  --good:#46e3cb; --bad:#ff5c93;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(255,138,43,.10), transparent 60%),
+    radial-gradient(900px 500px at 0% 10%, rgba(70,227,203,.07), transparent 55%),
+    var(--bg);
+  color:var(--text);font-family:Inter,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.5;
+}
+h1,h2,h3,.disp{font-family:'Bricolage Grotesque',Inter,sans-serif;}
+.mono{font-family:'Space Mono',ui-monospace,monospace;}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* ---- HERO ---- */
+.hero{padding:64px 0 30px;position:relative;overflow:hidden}
+.marquee{position:relative;overflow:hidden;margin:0 -22px 34px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+.marquee-track{display:inline-flex;gap:34px;padding:11px 0;white-space:nowrap;
+  animation:scroll 38s linear infinite;font-family:'Space Mono',monospace;
+  font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.marquee-track b{color:var(--amber);font-weight:700}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.eyebrow{font-family:'Space Mono',monospace;letter-spacing:.34em;text-transform:uppercase;
+  font-size:12px;color:var(--cyan);margin-bottom:18px}
+.hero h1{font-size:clamp(46px,9vw,104px);line-height:.92;margin:0;font-weight:800;letter-spacing:-.02em}
+.hero h1 .glow{color:var(--amber);text-shadow:0 0 38px rgba(255,138,43,.45)}
+.lede{max-width:540px;color:var(--muted);margin:20px 0 0;font-size:16px}
+.hstats{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hstat{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);
+  border-radius:14px;padding:16px 20px;min-width:128px}
+.hstat .n{font-family:'Bricolage Grotesque';font-weight:800;font-size:30px;line-height:1}
+.hstat .l{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted2);margin-top:8px}
+
+/* champ ribbon */
+.champ{display:flex;align-items:center;gap:18px;margin-top:30px;
+  background:linear-gradient(100deg,rgba(255,138,43,.16),rgba(255,138,43,.02));
+  border:1px solid rgba(255,174,87,.35);border-radius:16px;padding:18px 22px}
+.champ .crown{font-size:34px;filter:drop-shadow(0 0 14px rgba(255,174,87,.6))}
+.champ .who{font-family:'Bricolage Grotesque';font-weight:800;font-size:26px}
+.champ .sub{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--amber);margin-top:3px}
+.champ .pts{margin-left:auto;text-align:right}
+.champ .pts .v{font-family:'Bricolage Grotesque';font-weight:800;font-size:38px;color:var(--amber)}
+.champ .pts .k{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted2)}
+
+/* ---- NAV ---- */
+nav{position:sticky;top:0;z-index:40;background:rgba(12,9,23,.82);
+  backdrop-filter:blur(12px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin-top:40px}
+.navin{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 12px}
+.navin::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:none;color:var(--muted);cursor:pointer;
+  font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  padding:16px 14px;position:relative;white-space:nowrap;transition:color .15s}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--amber)}
+.tab.on::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;
+  background:var(--amber);box-shadow:0 0 12px var(--amber)}
+
+/* ---- PANELS ---- */
+.view{display:none;padding:44px 0 70px;animation:fade .35s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sechead{margin:0 0 6px;font-size:30px;font-weight:800;letter-spacing:-.01em}
+.secsub{color:var(--muted);margin:0 0 26px;max-width:620px;font-size:15px}
+
+/* ---- STANDINGS / VU ---- */
+.vu{display:flex;flex-direction:column;gap:9px}
+.row{display:grid;grid-template-columns:30px 152px 1fr 56px;align-items:center;gap:14px;
+  padding:11px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);
+  transition:transform .12s,border-color .12s}
+.row:hover{transform:translateX(3px);border-color:var(--line2)}
+.row.you{border-color:rgba(70,227,203,.5);background:linear-gradient(90deg,rgba(70,227,203,.08),var(--bg2) 40%)}
+.rank{font-family:'Space Mono',monospace;color:var(--muted2);font-size:14px;text-align:center}
+.row.r1 .rank{color:var(--amber);font-weight:700}
+.pname{font-weight:600;display:flex;align-items:center;gap:7px;min-width:0}
+.pname span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.youtag{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--cyan);
+  border:1px solid rgba(70,227,203,.4);border-radius:5px;padding:1px 5px;flex:0 0 auto}
+.meter{height:22px;background:rgba(255,255,255,.04);border-radius:6px;overflow:hidden;position:relative}
+.fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--amber-hot),var(--amber));
+  box-shadow:0 0 18px rgba(255,138,43,.35);position:relative;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.row.r1 .fill{background:linear-gradient(90deg,var(--amber-hot),#ffd089)}
+.tot{font-family:'Bricolage Grotesque';font-weight:800;font-size:21px;text-align:right}
+.meta{display:flex;gap:18px;margin-top:7px;padding-left:196px;font-family:'Space Mono',monospace;
+  font-size:11px;color:var(--muted2)}
+.meta b{color:var(--muted)}
+
+/* ---- RACE ---- */
+.chartwrap{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 18px 14px}
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.lg{font-family:'Space Mono',monospace;font-size:11px;padding:5px 11px;border-radius:20px;
+  border:1px solid var(--line);cursor:pointer;color:var(--muted);transition:.12s;background:var(--bg)}
+.lg:hover{color:var(--text);border-color:var(--line2)}
+.lg.on{color:var(--bg);font-weight:700}
+
+/* ---- GRAPH ---- */
+.graphcard{position:relative;background:
+   radial-gradient(700px 380px at 50% 38%,rgba(155,140,255,.10),transparent 70%),var(--bg2);
+  border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#graph{display:block;width:100%;touch-action:none;cursor:grab}
+#graph:active{cursor:grabbing}
+.ginfo{position:absolute;left:16px;top:16px;max-width:230px;pointer-events:none}
+.ginfo h4{margin:0;font-family:'Bricolage Grotesque';font-weight:800;font-size:19px}
+.ginfo .pair{font-family:'Space Mono',monospace;font-size:11.5px;margin-top:8px;color:var(--muted)}
+.ginfo .pair b{color:var(--cyan)} .ginfo .pair i{color:var(--magenta);font-style:normal}
+.glabel{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted2);position:absolute;right:16px;bottom:14px;pointer-events:none}
+
+/* ---- HEATMAP ---- */
+.hmscroll{overflow-x:auto;padding-bottom:6px}
+.heat{border-collapse:separate;border-spacing:3px;font-family:'Space Mono',monospace}
+.heat th{font-size:10px;color:var(--muted2);font-weight:400;padding:3px}
+.heat th.col{height:78px;vertical-align:bottom}
+.heat th.col span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);
+  white-space:nowrap;letter-spacing:.04em}
+.heat th.rowh{text-align:right;padding-right:8px;white-space:nowrap;max-width:96px;
+  overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.cell{width:30px;height:30px;border-radius:6px;text-align:center;font-size:11px;
+  color:rgba(255,255,255,.85);position:relative;cursor:default}
+.cell.diag{background:repeating-linear-gradient(45deg,var(--bg),var(--bg) 4px,var(--bg2) 4px,var(--bg2) 8px);color:var(--muted2)}
+
+/* ---- ROUNDS ---- */
+.rsel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.rchip{font-family:'Space Mono',monospace;font-size:12px;padding:8px 13px;border-radius:9px;
+  border:1px solid var(--line);background:var(--bg2);cursor:pointer;color:var(--muted);transition:.12s}
+.rchip:hover{color:var(--text);border-color:var(--line2)}
+.rchip.on{background:var(--amber);color:#1a1006;border-color:var(--amber);font-weight:700}
+.rtheme{background:linear-gradient(120deg,rgba(155,140,255,.10),transparent);border:1px solid var(--line);
+  border-left:3px solid var(--violet);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.rtheme .t{font-family:'Bricolage Grotesque';font-weight:800;font-size:21px}
+.rtheme .d{color:var(--muted);font-size:14px;margin-top:5px}
+.slist{display:flex;flex-direction:column;gap:7px}
+.song{display:grid;grid-template-columns:30px 1fr 48px;gap:13px;align-items:center;
+  padding:11px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:11px}
+.song.win{border-color:rgba(255,174,87,.45);background:linear-gradient(90deg,rgba(255,138,43,.08),var(--bg2) 45%)}
+.song .pos{font-family:'Space Mono',monospace;color:var(--muted2);text-align:center;font-size:13px}
+.song.win .pos{color:var(--amber)}
+.song .ti{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.song .ar{color:var(--muted);font-size:12px;font-family:'Space Mono',monospace;margin-top:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.song .by{color:var(--cyan);font-family:'Space Mono',monospace;font-size:11px}
+.song .pp{font-family:'Bricolage Grotesque';font-weight:800;font-size:19px;text-align:right;color:var(--amber)}
+
+/* ---- SONGS / SUPERLATIVES ---- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card .kick{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted2);margin-bottom:12px}
+.bigsong{display:flex;align-items:baseline;gap:10px;margin-bottom:3px}
+.bigsong .ti{font-family:'Bricolage Grotesque';font-weight:800;font-size:18px;line-height:1.15}
+.bigsong .v{font-family:'Bricolage Grotesque';font-weight:800;margin-left:auto;flex:0 0 auto}
+.subline{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--muted)}
+.subline .by{color:var(--cyan)}
+.split{display:flex;height:8px;border-radius:5px;overflow:hidden;margin-top:12px;background:rgba(255,255,255,.05)}
+.split .lo{background:var(--magenta)} .split .hi{background:var(--cyan)}
+.splitk{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;
+  font-size:10px;color:var(--muted2);margin-top:5px}
+.amber{color:var(--amber)} .cyan{color:var(--cyan)} .mag{color:var(--magenta)}
+
+/* ---- PERSONAS ---- */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pcard{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pcard.you{border-color:rgba(70,227,203,.45)}
+.pcard h4{margin:0 0 14px;font-family:'Bricolage Grotesque';font-weight:800;font-size:17px;
+  display:flex;align-items:center;gap:7px}
+.tw{display:flex;justify-content:space-between;align-items:center;padding:9px 0;
+  border-top:1px solid var(--line);font-size:13px}
+.tw .lab{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted2)}
+.tw .nm{font-weight:600} .tw .r{font-family:'Space Mono',monospace;font-size:12px}
+.barrow{display:grid;grid-template-columns:140px 1fr 44px;gap:12px;align-items:center;margin-bottom:9px}
+.barrow .nm{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barrow .bar{height:16px;background:rgba(255,255,255,.04);border-radius:5px;overflow:hidden}
+.barrow .bf{height:100%;border-radius:5px}
+.barrow .vv{font-family:'Space Mono',monospace;font-size:12px;text-align:right}
+
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted2);
+  font-family:'Space Mono',monospace;font-size:11.5px;text-align:center}
+@media(max-width:620px){
+  .row{grid-template-columns:24px 96px 1fr 42px;gap:9px;padding:9px}
+  .meta{padding-left:130px}
+  .song{grid-template-columns:26px 1fr 40px}
+  .hstat{min-width:108px;flex:1}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Music League · Season 1 · 12 friends, 12 rounds</div>
+    <h1>Read The<br><span class="glow">Room</span></h1>
+    <p class="lede">One season. 143 songs submitted, 427 votes cast, six points on the line every round. Here's the whole story — who won the room, who you actually vibe with, and which tracks split everyone down the middle.</p>
+    <div class="champ" id="champ"></div>
+    <div class="hstats" id="hstats"></div>
+  </div>
+  <div class="marquee"><div class="marquee-track" id="mq"></div></div>
+</header>
+
+<nav><div class="wrap"><div class="navin" id="nav"></div></div></nav>
+
+<main class="wrap">
+  <section class="view on" id="v-standings">
+    <h2 class="sechead">Final Standings</h2>
+    <p class="secsub">Total points each player's submissions earned across the season. Bars are scaled to the champion — call it the season VU meter.</p>
+    <div class="vu" id="vu"></div>
+  </section>
+
+  <section class="view" id="v-race">
+    <h2 class="sechead">The Season Arc</h2>
+    <p class="secsub">Cumulative points round by round. Tap a name to follow their run. The lead changed hands more than once.</p>
+    <div class="chartwrap"><svg id="racechart" viewBox="0 0 940 460" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="legend" id="racelegend"></div>
+  </section>
+
+  <section class="view" id="v-graph">
+    <h2 class="sechead">The Taste Graph</h2>
+    <p class="secsub">Each node is a player; they pull together when they vote alike and drift apart when they don't. Built from how everyone scored every song. Drag a node, or tap one to see their taste twin and their polar opposite.</p>
+    <div class="graphcard">
+      <div class="ginfo" id="ginfo"></div>
+      <canvas id="graph"></canvas>
+      <div class="glabel">thicker line = more aligned taste</div>
+    </div>
+  </section>
+
+  <section class="view" id="v-affinity">
+    <h2 class="sechead">Who Feeds Whom</h2>
+    <p class="secsub">Total points each voter handed to each submitter all season. Rows give, columns receive. Bright cells are loyal patrons; a bright pair facing each other is mutual admiration.</p>
+    <div class="hmscroll"><table class="heat" id="heat"></table></div>
+  </section>
+
+  <section class="view" id="v-rounds">
+    <h2 class="sechead">Round by Round</h2>
+    <p class="secsub">Every theme, every result. Pick a round.</p>
+    <div class="rsel" id="rsel"></div>
+    <div id="rtheme"></div>
+    <div class="slist" id="rsongs"></div>
+  </section>
+
+  <section class="view" id="v-songs">
+    <h2 class="sechead">The Superlatives</h2>
+    <p class="secsub">The biggest winners, and the tracks that split the room — songs that pulled both top votes and zeros from the same crowd.</p>
+    <h3 class="disp" style="margin:8px 0 14px;font-size:18px" class="amber">Top of the season</h3>
+    <div class="cards" id="topsongs" style="margin-bottom:34px"></div>
+    <h3 class="disp" style="margin:8px 0 14px;font-size:18px">Split the room <span class="mono" style="font-size:11px;color:var(--muted2);letter-spacing:.1em"> — most polarizing</span></h3>
+    <div class="cards" id="polar"></div>
+  </section>
+
+  <section class="view" id="v-personas">
+    <h2 class="sechead">Voter Personalities</h2>
+    <p class="secsub">Everyone spends the same six points, but how they spend them says everything. Contrarians vote against the grain; kingmakers back the round winner. And every player has a taste twin.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:30px" id="persrow"></div>
+    <h3 class="disp" style="margin:8px 0 16px;font-size:18px">Taste twins & nemeses</h3>
+    <div class="pgrid" id="twins"></div>
+  </section>
+</main>
+
+<footer class="wrap">Built from the Season 1 export · 143 submissions · 757 votes · 3-2-1 scoring</footer>
+
+<script>
+const DATA = {"players": ["mminsch", "Austin Moldovan", "Mike Ardiff", "Tiernan O'Rourke", "Patrick Scully", "Jesse M", "kackourey1", "tj51-us", "Max", "aconti4", "Nick Gockel", "afriedman98"], "standings": [{"name": "tj51-us", "total": 98, "avg": 8.17, "best": 16, "worst": 4, "you": false}, {"name": "Patrick Scully", "total": 91, "avg": 7.58, "best": 16, "worst": 0, "you": false}, {"name": "kackourey1", "total": 80, "avg": 6.67, "best": 14, "worst": 0, "you": false}, {"name": "Tiernan O'Rourke", "total": 72, "avg": 6.55, "best": 17, "worst": 0, "you": false}, {"name": "afriedman98", "total": 71, "avg": 5.92, "best": 13, "worst": 1, "you": false}, {"name": "Austin Moldovan", "total": 67, "avg": 5.58, "best": 14, "worst": 1, "you": true}, {"name": "Nick Gockel", "total": 66, "avg": 5.5, "best": 12, "worst": 0, "you": false}, {"name": "Jesse M", "total": 64, "avg": 5.33, "best": 15, "worst": 0, "you": false}, {"name": "mminsch", "total": 64, "avg": 5.33, "best": 12, "worst": 1, "you": false}, {"name": "aconti4", "total": 61, "avg": 5.08, "best": 11, "worst": 2, "you": false}, {"name": "Max", "total": 59, "avg": 4.92, "best": 13, "worst": 0, "you": false}, {"name": "Mike Ardiff", "total": 53, "avg": 4.42, "best": 9, "worst": 0, "you": false}], "rounds": [{"id": "28268e401b7d43479e1f1697dfaf44fa", "name": "NYC Bands", "desc": "Heavy hitters from NYCs very own"}, {"id": "53de25acdc8e4f658607746049352f2e", "name": "Bar Mitzvah Bangers", "desc": "Necktie around your head, Kanye shades, Axe body spray, sweating on the dance floor now that your middle school friend is officially a MAN"}, {"id": "ae05c68b0b7c4632a5d60119b59b7cdd", "name": "Bleedout", "desc": "The last song you hear as you die"}, {"id": "9e853b58a93948788761d68183c73831", "name": "2026 Releases", "desc": "Your best track from this year. Put the group onto some new shit. "}, {"id": "7b4a7f5577c54d369f4ecdb4c2b34284", "name": "Songs when you’re too stoned", "desc": "Existential spiral after atomic geeb"}, {"id": "4d5e67eaf86d4565b6f1937ca0559bf0", "name": "Walkout song", "desc": "*insert sports analogy* Pump me UP!"}, {"id": "5d30509485294865a20fef4f5d2171b1", "name": "Guilty Pleasures", "desc": "Songs you genuinely love, but you're a little embarassed to like"}, {"id": "1508371bb83847e99637472ef0a5d918", "name": "Songs from artists with <5K monthly listens", "desc": ""}, {"id": "092b95a682d542debc51a5e885c430f5", "name": "Deep Cuts from BIG Artists", "desc": "No hits, just hidden gems from well know band/artist"}, {"id": "11e363ddc0714551b1eca8db4727fcd2", "name": "Aux at House Party", "desc": "What vibe are you curating at the function?"}, {"id": "a62ce26ef33f4d1d8229b865f470fd12", "name": "I'm Sorry, Officer", "desc": "Songs that make you drive fast"}, {"id": "107ad8bba526445988c4911715a504ea", "name": "SEASON 1 FINALE: Live Versions🤘", "desc": ""}], "round_results": [{"name": "NYC Bands", "desc": "Heavy hitters from NYCs very own", "songs": [{"title": "Oh! Sweet Nuthin' - 2015 Remaster", "artist": "The Velvet Underground", "submitter": "Max", "points": 13, "uri": "spotify:track:0i19MAZbyn8uTir7FprXId"}, {"title": "Life During Wartime - 2005 Remaster", "artist": "Talking Heads", "submitter": "afriedman98", "points": 13, "uri": "spotify:track:7CqleiaEqHVazV19P532X9"}, {"title": "Last Nite", "artist": "The Strokes", "submitter": "tj51-us", "points": 8, "uri": "spotify:track:3SUusuA9jH1v6PVwtYMbdv"}, {"title": "No Sleep Till Brooklyn", "artist": "Beastie Boys", "submitter": "aconti4", "points": 8, "uri": "spotify:track:5qxChyzKLEyoPJ5qGrdurN"}, {"title": "Award Tour (feat. Trugoy The Dove)", "artist": "A Tribe Called Quest, Trugoy The Dove", "submitter": "Nick Gockel", "points": 6, "uri": "spotify:track:5YTM7OgQDt9EJAYcfHLniJ"}, {"title": "Lips", "artist": "The Bends", "submitter": "Tiernan O'Rourke", "points": 6, "uri": "spotify:track:1prjQcJmq5rR2ob723n52O"}, {"title": "Rest My Chemistry", "artist": "Interpol", "submitter": "Jesse M", "points": 5, "uri": "spotify:track:2O5UcpKolgLT8l8yAvEmID"}, {"title": "Crusades", "artist": "Geese", "submitter": "Mike Ardiff", "points": 4, "uri": "spotify:track:1m6aehT6ZJkTG89OkV7lAo"}, {"title": "Juicy - 2007 Remaster", "artist": "The Notorious B.I.G.", "submitter": "Austin Moldovan", "points": 4, "uri": "spotify:track:2b7FqlHc3JrzlYtGEkzq22"}, {"title": "Black Cow", "artist": "Steely Dan", "submitter": "mminsch", "points": 3, "uri": "spotify:track:1he20mKw1eq2OVp1BKBlpt"}, {"title": "back to friends", "artist": "sombr", "submitter": "kackourey1", "points": 2, "uri": "spotify:track:0FTmksd2dxiE5e3rWyJXs6"}, {"title": "Step", "artist": "Vampire Weekend", "submitter": "Patrick Scully", "points": 0, "uri": "spotify:track:607EA1HsuzrqqaPuxyNqpD"}]}, {"name": "Bar Mitzvah Bangers", "desc": "Necktie around your head, Kanye shades, Axe body spray, sweating on the dance floor now that your middle school friend is officially a MAN", "songs": [{"title": "Fire Burning", "artist": "Sean Kingston", "submitter": "Tiernan O'Rourke", "points": 17, "uri": "spotify:track:2oENJa1T33GJ0w8dC167G4"}, {"title": "Replay", "artist": "Iyaz", "submitter": "afriedman98", "points": 13, "uri": "spotify:track:5vlEg2fT4cFWAqU5QptIpQ"}, {"title": "Teach Me How to Dougie", "artist": "Cali Swag District", "submitter": "Mike Ardiff", "points": 9, "uri": "spotify:track:61LtVmmkGr8P9I2tSPvdpf"}, {"title": "DJ Got Us Fallin' In Love (feat. Pitbull)", "artist": "USHER, Pitbull", "submitter": "mminsch", "points": 7, "uri": "spotify:track:4356Typ82hUiFAynbLYbPn"}, {"title": "Like A G6", "artist": "Far East Movement, The Cataracs, DEV", "submitter": "tj51-us", "points": 7, "uri": "spotify:track:4DvhkX2ic4zWkQeWMwQ2qf"}, {"title": "No Hands (feat. Roscoe Dash & Wale)", "artist": "Waka Flocka Flame, Roscoe Dash, Wale", "submitter": "Max", "points": 5, "uri": "spotify:track:03tqyYWC9Um2ZqU0ZN849H"}, {"title": "Yes", "artist": "LMFAO", "submitter": "Austin Moldovan", "points": 5, "uri": "spotify:track:0Rdfu7NQubmGmYz90usRCU"}, {"title": "Kiss Me Thru The Phone", "artist": "Soulja Boy, Sammie", "submitter": "kackourey1", "points": 4, "uri": "spotify:track:2q4rjDy9WhaN3o9MvDbO21"}, {"title": "Hotel Room Service", "artist": "Pitbull", "submitter": "Jesse M", "points": 2, "uri": "spotify:track:6Rb0ptOEjBjPPQUlQtQGbL"}, {"title": "Sexy And I Know It", "artist": "LMFAO", "submitter": "aconti4", "points": 2, "uri": "spotify:track:0obBFrPYkSoBJbvHfUIhkv"}, {"title": "Yerushalayim - Live Version", "artist": "Yerachmiel Begun & The Miami Boys Choir", "submitter": "Nick Gockel", "points": 1, "uri": "spotify:track:0edWjtiyrT31785vfCnXgc"}, {"title": "Ridin' Solo", "artist": "Jason Derulo", "submitter": "Patrick Scully", "points": 0, "uri": "spotify:track:6BaxqcoEM9r3LXisTyJjST"}]}, {"name": "Bleedout", "desc": "The last song you hear as you die", "songs": [{"title": "Us and Them", "artist": "Pink Floyd", "submitter": "kackourey1", "points": 14, "uri": "spotify:track:1TKTiKp3zbNgrBH2IwSwIx"}, {"title": "My Way - 2008 Remastered", "artist": "Frank Sinatra", "submitter": "Nick Gockel", "points": 12, "uri": "spotify:track:2YkIDPL5lGhRhomCq4S2RO"}, {"title": "Simple Man", "artist": "Lynyrd Skynyrd", "submitter": "afriedman98", "points": 8, "uri": "spotify:track:1ju7EsSGvRybSNEsRvc7qY"}, {"title": "The End - Remastered 2009", "artist": "The Beatles", "submitter": "Patrick Scully", "points": 7, "uri": "spotify:track:5aHHf6jrqDRb1fcBmue2kn"}, {"title": "Time in a Bottle", "artist": "Jim Croce", "submitter": "aconti4", "points": 7, "uri": "spotify:track:7uWFUpGuEfmxYeymkV95jn"}, {"title": "The Reason", "artist": "Hoobastank", "submitter": "Mike Ardiff", "points": 6, "uri": "spotify:track:58AwxWLaRHn2lTqqH9dLkU"}, {"title": "don't fear the reaper", "artist": "Gus Black", "submitter": "Max", "points": 5, "uri": "spotify:track:3SvDodRo8V3tX3pEr6X0Mi"}, {"title": "Nutshell", "artist": "Alice In Chains", "submitter": "Austin Moldovan", "points": 5, "uri": "spotify:track:2JuasWPUodaUxf5nwNpciQ"}, {"title": "The End", "artist": "The Doors", "submitter": "tj51-us", "points": 4, "uri": "spotify:track:5UgT7w6zVZjP3oyawMzbiK"}, {"title": "This Must Be the Place (Naive Melody) - 2005 Remaster", "artist": "Talking Heads", "submitter": "Tiernan O'Rourke", "points": 3, "uri": "spotify:track:6aBUnkXuCEQQHAlTokv9or"}, {"title": "Bad Day", "artist": "Alvin & The Chipmunks", "submitter": "mminsch", "points": 1, "uri": "spotify:track:2uXvmqJCWcstMyW33aJPks"}, {"title": "I Am the Highway", "artist": "Audioslave", "submitter": "Jesse M", "points": 0, "uri": "spotify:track:3bwAS8cN7Xtzvv5UurJOOX"}]}, {"name": "2026 Releases", "desc": "Your best track from this year. Put the group onto some new shit. ", "songs": [{"title": "Slow Tonight", "artist": "Tom Misch", "submitter": "Patrick Scully", "points": 11, "uri": "spotify:track:1CGzOkrxB9bNaMf95Nd3EF"}, {"title": "Red Moon", "artist": "Tom Misch", "submitter": "Max", "points": 10, "uri": "spotify:track:3rvc7RAtPI2KlfuClrpjhG"}, {"title": "Suntory", "artist": "John Carroll Kirby", "submitter": "Tiernan O'Rourke", "points": 10, "uri": "spotify:track:4ScJ0r4xvc7kty6Xsqj53a"}, {"title": "World Is Mine", "artist": "Lane 8, Kasbo, BJOERN", "submitter": "Nick Gockel", "points": 9, "uri": "spotify:track:0IOtFlCwTsHdekpZsaK0Ua"}, {"title": "Love on Time - The Grand Street Sessions", "artist": "The Band Memo", "submitter": "tj51-us", "points": 5, "uri": "spotify:track:7eWfigxkKI4q4KEtLySxO8"}, {"title": "Bitter Fruit", "artist": "Young the Giant", "submitter": "mminsch", "points": 5, "uri": "spotify:track:5FT5JjlKQuBlrYfLxRfq5p"}, {"title": "SHADES OF BLUE", "artist": "John Summit, Devault, Julia Church", "submitter": "Austin Moldovan", "points": 5, "uri": "spotify:track:6Pr51Pbeeu9PXskLUBfaBf"}, {"title": "Future Soul", "artist": "Tedeschi Trucks Band", "submitter": "afriedman98", "points": 4, "uri": "spotify:track:22g6ynqvlLeCWbSivatCBT"}, {"title": "Dive Into Me", "artist": "Alok, Khalid", "submitter": "kackourey1", "points": 3, "uri": "spotify:track:2y3qIbsaOPaj0xKv20rbOQ"}, {"title": "Going Shopping", "artist": "The Strokes", "submitter": "Mike Ardiff", "points": 2, "uri": "spotify:track:4dUOhTTMy4ITIbNQKPKYFP"}, {"title": "Thinkin Bout You", "artist": "Flea", "submitter": "aconti4", "points": 2, "uri": "spotify:track:4LiSdLjUXbS4daVzBJCTwH"}, {"title": "My Love - Rework", "artist": "it's murph", "submitter": "Jesse M", "points": 0, "uri": "spotify:track:6q6GR1UxIkyaVJuUNYtEjw"}]}, {"name": "Songs when you’re too stoned", "desc": "Existential spiral after atomic geeb", "songs": [{"title": "Space Song", "artist": "Beach House", "submitter": "Jesse M", "points": 15, "uri": "spotify:track:7H0ya83CMmgFcOhw0UB6ow"}, {"title": "Maggot Brain", "artist": "Funkadelic", "submitter": "aconti4", "points": 11, "uri": "spotify:track:5WJU527RQNyMLuKecjsL8V"}, {"title": "Let Down", "artist": "Radiohead", "submitter": "Austin Moldovan", "points": 9, "uri": "spotify:track:2fuYa3Lx06QQJAm0MjztKr"}, {"title": "Morning Dew - Live at Barton Hall, Cornell University, Ithaca, NY 5/8/77", "artist": "Grateful Dead", "submitter": "afriedman98", "points": 7, "uri": "spotify:track:0shBLNwbMS8i903cWwnwln"}, {"title": "Dogs", "artist": "Pink Floyd", "submitter": "tj51-us", "points": 7, "uri": "spotify:track:2jvuMDqBK04WvCYYz5qjvG"}, {"title": "PRIDE.", "artist": "Kendrick Lamar", "submitter": "Patrick Scully", "points": 6, "uri": "spotify:track:6IZvVAP7VPPnsGX6bvgkqg"}, {"title": "Comfortably Numb", "artist": "Pink Floyd", "submitter": "Mike Ardiff", "points": 5, "uri": "spotify:track:5HNCy40Ni5BZJFw1TKzRsC"}, {"title": "Your Hand In Mine - Remastered", "artist": "Explosions In The Sky", "submitter": "Tiernan O'Rourke", "points": 5, "uri": "spotify:track:4sYn64V9gqP6bpkOGw5B9k"}, {"title": "Where Is My Mind?", "artist": "Pixies", "submitter": "mminsch", "points": 4, "uri": "spotify:track:0KzAbK6nItSqNh8q70tb0K"}, {"title": "Turning (Flume Remix)", "artist": "Collarbones, Flume", "submitter": "Nick Gockel", "points": 3, "uri": "spotify:track:0Vilpbzky3sA9flPQ8NGxL"}, {"title": "Stadium Rave", "artist": "Spongebob Squarepants", "submitter": "kackourey1", "points": 0, "uri": "spotify:track:1Ef6RP9JhfkACpYhpLCmFZ"}, {"title": "Tune Down", "artist": "Chris Joss", "submitter": "Max", "points": 0, "uri": "spotify:track:442ekDJOfQ2Hw1ds3NJvdk"}]}, {"name": "Walkout song", "desc": "*insert sports analogy* Pump me UP!", "songs": [{"title": "Bulls On Parade", "artist": "Rage Against The Machine", "submitter": "Patrick Scully", "points": 16, "uri": "spotify:track:0tZ3mElWcr74OOhKEiNz1x"}, {"title": "Enter Sandman (Remastered)", "artist": "Metallica", "submitter": "tj51-us", "points": 12, "uri": "spotify:track:18L6LjRgI7Uzw17NySgJgg"}, {"title": "Gotta Have It", "artist": "JAŸ-Z, Kanye West", "submitter": "Jesse M", "points": 9, "uri": "spotify:track:2aqe2NgAwmMlPgtf1MnGoy"}, {"title": "Tick Tick Boom", "artist": "The Hives", "submitter": "aconti4", "points": 7, "uri": "spotify:track:6tedQ1ZmbygqhbdcfJL7Xb"}, {"title": "I Walk Alone (Batista)", "artist": "WWE, Saliva", "submitter": "Max", "points": 6, "uri": "spotify:track:3cyX3DY6dvKJjYTvjB3d2Q"}, {"title": "Many Men (Wish Death)", "artist": "50 Cent", "submitter": "afriedman98", "points": 6, "uri": "spotify:track:2I9foKseoFQh07p6sD2voE"}, {"title": "Animal I Have Become", "artist": "Three Days Grace", "submitter": "Austin Moldovan", "points": 5, "uri": "spotify:track:56sk7jBpZV0CD31G9hEU3b"}, {"title": "We Are The People - southstar Remix", "artist": "Empire Of The Sun, southstar", "submitter": "Tiernan O'Rourke", "points": 5, "uri": "spotify:track:2EUaUoiIto2Iktf4Yd8C5r"}, {"title": "Can't Stop", "artist": "Red Hot Chili Peppers", "submitter": "mminsch", "points": 3, "uri": "spotify:track:3ZOEytgrvLwQaqXreDs2Jx"}, {"title": "Hush", "artist": "Deep Purple", "submitter": "Nick Gockel", "points": 3, "uri": "spotify:track:0NcpDHxwyI39iZhhuMya4j"}, {"title": "Sirius", "artist": "Armin van Buuren, AVIRA", "submitter": "kackourey1", "points": 0, "uri": "spotify:track:0eiKVxNFoT6XBlfwJDB7c3"}, {"title": "Laid", "artist": "James", "submitter": "Mike Ardiff", "points": 0, "uri": "spotify:track:2CdS3DRqWR5LAhy4hM5X9W"}]}, {"name": "Guilty Pleasures", "desc": "Songs you genuinely love, but you're a little embarassed to like", "songs": [{"title": "Love You Like A Love Song", "artist": "Selena Gomez & The Scene", "submitter": "Patrick Scully", "points": 15, "uri": "spotify:track:0laYHRpNTS6i8FXdupHkJ4"}, {"title": "Bed Chem", "artist": "Sabrina Carpenter", "submitter": "Tiernan O'Rourke", "points": 14, "uri": "spotify:track:1UHS8Rf6h5Ar3CDWRd3wjF"}, {"title": "Full of life", "artist": "Christine and the Queens", "submitter": "tj51-us", "points": 9, "uri": "spotify:track:0GVJD9siM1HhL5gOjlDUa7"}, {"title": "U + Ur Hand", "artist": "P!nk", "submitter": "Jesse M", "points": 7, "uri": "spotify:track:1iOJQhxKSJ7dg3Dk03yPnl"}, {"title": "Love Story (Taylor’s Version)", "artist": "Taylor Swift", "submitter": "Nick Gockel", "points": 7, "uri": "spotify:track:3CeCwYWvdfXbZLXFhBrbnf"}, {"title": "Umbrella", "artist": "Rihanna, JAŸ-Z", "submitter": "kackourey1", "points": 6, "uri": "spotify:track:49FYlytm3dAAraYgpoJZux"}, {"title": "Don't Speak", "artist": "No Doubt", "submitter": "Mike Ardiff", "points": 4, "uri": "spotify:track:6urCAbunOQI4bLhmGpX7iS"}, {"title": "Plastic Hearts", "artist": "Miley Cyrus", "submitter": "mminsch", "points": 4, "uri": "spotify:track:6qCsKKS7Ol63SJW3LOIX5R"}, {"title": "Pink Pony Club", "artist": "Chappell Roan", "submitter": "afriedman98", "points": 2, "uri": "spotify:track:1k2pQc5i348DCHwbn5KTdc"}, {"title": "Pink Pony Club", "artist": "vunes", "submitter": "aconti4", "points": 2, "uri": "spotify:track:2iSRXgszRPCe10kJIzlrI3"}, {"title": "Smack That", "artist": "Akon, Eminem", "submitter": "Austin Moldovan", "points": 2, "uri": "spotify:track:2kQuhkFX7uSVepCD3h29g5"}, {"title": "Typical Story", "artist": "Hobo Johnson", "submitter": "Max", "points": 0, "uri": "spotify:track:3EY1vEkydU2oguC17jzhTZ"}]}, {"name": "Songs from artists with <5K monthly listens", "desc": "", "songs": [{"title": "Lupo", "artist": "Cairobi", "submitter": "kackourey1", "points": 13, "uri": "spotify:track:414FyZIjOXGyBVN5xfoGgS"}, {"title": "Being Seen", "artist": "The Jade, Casbah 73", "submitter": "Nick Gockel", "points": 9, "uri": "spotify:track:2NoR8S15jkWi7xPIw42FGK"}, {"title": "U", "artist": "Slowes", "submitter": "Patrick Scully", "points": 9, "uri": "spotify:track:6t4NDjh9yl5uHuuQPMzAlH"}, {"title": "You've Been Good to Me", "artist": "Noah Samuel", "submitter": "aconti4", "points": 7, "uri": "spotify:track:0GGsFY5dcKB9WIVQ9DfKiw"}, {"title": "whatever comes my way", "artist": "Mat Cammarano", "submitter": "mminsch", "points": 7, "uri": "spotify:track:36PwMmDLD4IIRpUWKytfXJ"}, {"title": "Take Me To The Beach", "artist": "The Douglases", "submitter": "Jesse M", "points": 5, "uri": "spotify:track:4T2D0xMdRHznnP8LTna9hb"}, {"title": "No Other", "artist": "Telephone House", "submitter": "tj51-us", "points": 5, "uri": "spotify:track:5D6fsACv58YL0ZBz3dai88"}, {"title": "Does He Ever Think Of Me?", "artist": "Lady", "submitter": "Mike Ardiff", "points": 5, "uri": "spotify:track:3SxuWJBidEslruozDYn4pA"}, {"title": "Strange Roots & Bad Seeds", "artist": "The Sweet Peach Band", "submitter": "afriedman98", "points": 4, "uri": "spotify:track:34mYzpO7kIZYwv3rft29cX"}, {"title": "Expansions", "artist": "Lonnie Liston Smith and the Cosmic Echoes", "submitter": "Max", "points": 4, "uri": "spotify:track:2fUc2hItkc4OJjFRYhoDDw"}, {"title": "The Swan", "artist": "Catriona McKay, Chris Stout, Alasdair MacCuish", "submitter": "Tiernan O'Rourke", "points": 3, "uri": "spotify:track:59hNh1I7FiUmvC711didQ0"}, {"title": "Nights Like This", "artist": "American Fraternity", "submitter": "Austin Moldovan", "points": 1, "uri": "spotify:track:486NW2GlC7m1SHlKjJBCeo"}]}, {"name": "Deep Cuts from BIG Artists", "desc": "No hits, just hidden gems from well know band/artist", "songs": [{"title": "Marooned", "artist": "Pink Floyd", "submitter": "kackourey1", "points": 12, "uri": "spotify:track:6bIPHR8AJG5HAcn9oF21Ma"}, {"title": "Seaside Bar Song - Studio Outtake - 1973", "artist": "Bruce Springsteen", "submitter": "Nick Gockel", "points": 8, "uri": "spotify:track:0c1Hb0Tg7yA82LrHyBVmEl"}, {"title": "Double Vision", "artist": "Ocean Alley", "submitter": "Jesse M", "points": 7, "uri": "spotify:track:3mgRqpjhufvsKmaC3QDeUQ"}, {"title": "Spiderhead", "artist": "Cage The Elephant", "submitter": "Mike Ardiff", "points": 7, "uri": "spotify:track:5r5Lj2MkgwQJz6TaBdL865"}, {"title": "Teenage Wildlife - 2017 Remaster", "artist": "David Bowie", "submitter": "Patrick Scully", "points": 6, "uri": "spotify:track:57NAaXLQGp5ZgEvpVOYtFe"}, {"title": "One Rainy Wish", "artist": "Jimi Hendrix", "submitter": "afriedman98", "points": 6, "uri": "spotify:track:5Zyv0v4rPcrXjkaeImuodv"}, {"title": "Lady Writer", "artist": "Dire Straits", "submitter": "tj51-us", "points": 5, "uri": "spotify:track:3mwFncaI2HBczQ92GP9MQF"}, {"title": "First Light", "artist": "Hozier", "submitter": "mminsch", "points": 4, "uri": "spotify:track:0xCYHtz6bHgKY9zqP7Yciu"}, {"title": "miro", "artist": "berlioz, Ted Jasper", "submitter": "Max", "points": 4, "uri": "spotify:track:0kRMltaFIzcXkSbWZVBgMM"}, {"title": "Keeping the Faith", "artist": "Billy Joel", "submitter": "aconti4", "points": 4, "uri": "spotify:track:3nulzAA8PNw1nZcUbrNxcf"}, {"title": "Kody", "artist": "Matchbox Twenty", "submitter": "Austin Moldovan", "points": 3, "uri": "spotify:track:3T4XoaK3RZ3XTEDgeZRV1T"}]}, {"name": "Aux at House Party", "desc": "What vibe are you curating at the function?", "songs": [{"title": "The Spins", "artist": "Mac Miller, Empire Of The Sun", "submitter": "Austin Moldovan", "points": 14, "uri": "spotify:track:3iEUDvanZwQhLCIqUmCR7N"}, {"title": "Doses & Mimosas", "artist": "Cherub", "submitter": "Patrick Scully", "points": 12, "uri": "spotify:track:44CZRkOxv7UItaAUmh8PgN"}, {"title": "Magnetic", "artist": "The Bausa", "submitter": "Jesse M", "points": 7, "uri": "spotify:track:4hFDFmMnSYZ32ssqNUOCjt"}, {"title": "Walking On A Dream", "artist": "Empire Of The Sun", "submitter": "Tiernan O'Rourke", "points": 6, "uri": "spotify:track:5r5cp9IpziiIsR6b93vcnQ"}, {"title": "The Look", "artist": "Metronomy", "submitter": "mminsch", "points": 5, "uri": "spotify:track:6zfczP87XO2SxWlQtnjFNa"}, {"title": "Teenage Dirtbag", "artist": "Wheatus", "submitter": "tj51-us", "points": 5, "uri": "spotify:track:25FTMokYEbEWHEdss5JLZS"}, {"title": "Stay", "artist": "FISHER", "submitter": "Max", "points": 5, "uri": "spotify:track:2meQtvGUcrqgEj4lTmQgfd"}, {"title": "Beamer, Benz, Or Bentley", "artist": "Lloyd Banks, Juelz Santana", "submitter": "afriedman98", "points": 4, "uri": "spotify:track:0cNJ3huiV99wvUN1tmQLTL"}, {"title": "I Gotta Feeling", "artist": "Black Eyed Peas", "submitter": "Mike Ardiff", "points": 3, "uri": "spotify:track:2H1047e0oMSj10dgp7p2VG"}, {"title": "Your Love - Diplo Remix", "artist": "The Outfield, Diplo", "submitter": "kackourey1", "points": 3, "uri": "spotify:track:4R3BIyY00WxYVZOmgrFp1Y"}, {"title": "Blue (Da Ba Dee) - Gabry Ponte Video Edit", "artist": "Eiffel 65, Gabry Ponte", "submitter": "aconti4", "points": 2, "uri": "spotify:track:7lMIJ4EFWRVoAIPDpeGyM3"}, {"title": "Caroline", "artist": "Aminé", "submitter": "Nick Gockel", "points": 0, "uri": "spotify:track:5hTpBe8h35rJ67eAWHQsJx"}]}, {"name": "I'm Sorry, Officer", "desc": "Songs that make you drive fast", "songs": [{"title": "Radar Love", "artist": "Golden Earring", "submitter": "tj51-us", "points": 15, "uri": "spotify:track:4Zau4QvgyxWiWQ5KQrwL43"}, {"title": "Kickstart My Heart", "artist": "Mötley Crüe", "submitter": "kackourey1", "points": 13, "uri": "spotify:track:4Yqy0GpeDEXLibWJCZyQew"}, {"title": "Right Above It", "artist": "Lil Wayne, Drake", "submitter": "mminsch", "points": 9, "uri": "spotify:track:1kMuU3TNQvHbqvXCWBodmP"}, {"title": "Dust in a Baggie", "artist": "Billy Strings", "submitter": "Max", "points": 7, "uri": "spotify:track:2Lk8XTulavagQOrYqFpGB8"}, {"title": "Let It Happen", "artist": "Tame Impala", "submitter": "Austin Moldovan", "points": 6, "uri": "spotify:track:2X485T9Z5Ly0xyaghN73ed"}, {"title": "Hot for Teacher - 2015 Remaster", "artist": "Van Halen", "submitter": "aconti4", "points": 5, "uri": "spotify:track:6QDbGdbJ57Mtkflsg42WV5"}, {"title": "Cheap Beer", "artist": "FIDLAR", "submitter": "Patrick Scully", "points": 4, "uri": "spotify:track:4jxO01Fwpnkd5y5HjaJ6Nk"}, {"title": "Ace of Spades", "artist": "Motörhead", "submitter": "Nick Gockel", "points": 4, "uri": "spotify:track:3CIOopLwvyMvXk97ZEksKO"}, {"title": "Wet Sand", "artist": "Red Hot Chili Peppers", "submitter": "Tiernan O'Rourke", "points": 3, "uri": "spotify:track:3L2Nyi3T7XabH8EEZFLDdX"}, {"title": "Don’t Go Mad (feat. Seinabo Sey)", "artist": "Swedish House Mafia, Seinabo Sey", "submitter": "Jesse M", "points": 3, "uri": "spotify:track:3Cl8IGVb7E63EDIXTn5Pk7"}, {"title": "You! Me! Dancing! - Remastered", "artist": "Los Campesinos!", "submitter": "Mike Ardiff", "points": 2, "uri": "spotify:track:0BiYKvf5gJ9bGNJnngyDkU"}, {"title": "Lawyers, Guns and Money", "artist": "Warren Zevon", "submitter": "afriedman98", "points": 1, "uri": "spotify:track:64dHj8ZxaI2Wj0brEehVMN"}]}, {"name": "SEASON 1 FINALE: Live Versions🤘", "desc": "", "songs": [{"title": "While My Guitar Gently Weeps", "artist": "Tom Petty, Jeff Lynne, Steve Winwood, Dhani Harrison, Prince", "submitter": "tj51-us", "points": 16, "uri": "spotify:track:7DzktdAh3zTT5Li8vam9tt"}, {"title": "Knights of Cydonia - Live at Rome Olympic Stadium", "artist": "Muse", "submitter": "mminsch", "points": 12, "uri": "spotify:track:1c9IiRvi0Ehis1hDhkfohf"}, {"title": "Julia - Live at Red Rocks, 5/22/21", "artist": "Mt. Joy", "submitter": "kackourey1", "points": 10, "uri": "spotify:track:7BJUPqwNZ16rTwAjBjBwM8"}, {"title": "Rein Me In - Live At London Stadium", "artist": "Sam Fender, Olivia Dean", "submitter": "Austin Moldovan", "points": 8, "uri": "spotify:track:3sBqvaYAC9V3pB6XWYlDmm"}, {"title": "Sunday Bloody Sunday - Live", "artist": "U2", "submitter": "Mike Ardiff", "points": 6, "uri": "spotify:track:3Dm4bpRoGKlmfd98Qp7cVK"}, {"title": "Crosseyed and Painless - Live", "artist": "Talking Heads", "submitter": "Patrick Scully", "points": 5, "uri": "spotify:track:16tRLWoOw8SWXoMem3rENi"}, {"title": "Heart Of Glass (Live from the iHeart Festival)", "artist": "Miley Cyrus", "submitter": "Jesse M", "points": 4, "uri": "spotify:track:5GK1GYXH16RdfmltogHhAk"}, {"title": "Half Full Glass Of Wine - Live", "artist": "Tame Impala", "submitter": "aconti4", "points": 4, "uri": "spotify:track:0vUjASEiv1JHaekO7YKrjP"}, {"title": "Astrovan - Live at Red Rocks, 5/22/21", "artist": "Mt. Joy", "submitter": "Nick Gockel", "points": 4, "uri": "spotify:track:2sebUhnelbxOntASGQ5Gvw"}, {"title": "Ophelia - Concert Version", "artist": "The Band", "submitter": "afriedman98", "points": 3, "uri": "spotify:track:2qIgDgGZRioeK9OMatAPYq"}, {"title": "Silver Lining - Live at Red Rocks, 5/22/21", "artist": "Mt. Joy", "submitter": "Tiernan O'Rourke", "points": 0, "uri": "spotify:track:25CR17r3Ccs7netll5l4CJ"}, {"title": "Tiny Little Robots - Live From The Vic In Chicago", "artist": "Cage The Elephant", "submitter": "Max", "points": 0, "uri": "spotify:track:6KPs78JXlP9cA4OO236dSj"}]}], "race": [{"round": "NYC Bands", "standings": {"mminsch": 3, "Austin Moldovan": 4, "Mike Ardiff": 4, "Tiernan O'Rourke": 6, "Patrick Scully": 0, "Jesse M": 5, "kackourey1": 2, "tj51-us": 8, "Max": 13, "aconti4": 8, "Nick Gockel": 6, "afriedman98": 13}}, {"round": "Bar Mitzvah Bangers", "standings": {"mminsch": 10, "Austin Moldovan": 9, "Mike Ardiff": 13, "Tiernan O'Rourke": 23, "Patrick Scully": 0, "Jesse M": 7, "kackourey1": 6, "tj51-us": 15, "Max": 18, "aconti4": 10, "Nick Gockel": 7, "afriedman98": 26}}, {"round": "Bleedout", "standings": {"mminsch": 11, "Austin Moldovan": 14, "Mike Ardiff": 19, "Tiernan O'Rourke": 26, "Patrick Scully": 7, "Jesse M": 7, "kackourey1": 20, "tj51-us": 19, "Max": 23, "aconti4": 17, "Nick Gockel": 19, "afriedman98": 34}}, {"round": "2026 Releases", "standings": {"mminsch": 16, "Austin Moldovan": 19, "Mike Ardiff": 21, "Tiernan O'Rourke": 36, "Patrick Scully": 18, "Jesse M": 7, "kackourey1": 23, "tj51-us": 24, "Max": 33, "aconti4": 19, "Nick Gockel": 28, "afriedman98": 38}}, {"round": "Songs when you’re too stoned", "standings": {"mminsch": 20, "Austin Moldovan": 28, "Mike Ardiff": 26, "Tiernan O'Rourke": 41, "Patrick Scully": 24, "Jesse M": 22, "kackourey1": 23, "tj51-us": 31, "Max": 33, "aconti4": 30, "Nick Gockel": 31, "afriedman98": 45}}, {"round": "Walkout song", "standings": {"mminsch": 23, "Austin Moldovan": 33, "Mike Ardiff": 26, "Tiernan O'Rourke": 46, "Patrick Scully": 40, "Jesse M": 31, "kackourey1": 23, "tj51-us": 43, "Max": 39, "aconti4": 37, "Nick Gockel": 34, "afriedman98": 51}}, {"round": "Guilty Pleasures", "standings": {"mminsch": 27, "Austin Moldovan": 35, "Mike Ardiff": 30, "Tiernan O'Rourke": 60, "Patrick Scully": 55, "Jesse M": 38, "kackourey1": 29, "tj51-us": 52, "Max": 39, "aconti4": 39, "Nick Gockel": 41, "afriedman98": 53}}, {"round": "Songs from artists with <5K monthly listens", "standings": {"mminsch": 34, "Austin Moldovan": 36, "Mike Ardiff": 35, "Tiernan O'Rourke": 63, "Patrick Scully": 64, "Jesse M": 43, "kackourey1": 42, "tj51-us": 57, "Max": 43, "aconti4": 46, "Nick Gockel": 50, "afriedman98": 57}}, {"round": "Deep Cuts from BIG Artists", "standings": {"mminsch": 38, "Austin Moldovan": 39, "Mike Ardiff": 42, "Tiernan O'Rourke": 63, "Patrick Scully": 70, "Jesse M": 50, "kackourey1": 54, "tj51-us": 62, "Max": 47, "aconti4": 50, "Nick Gockel": 58, "afriedman98": 63}}, {"round": "Aux at House Party", "standings": {"mminsch": 43, "Austin Moldovan": 53, "Mike Ardiff": 45, "Tiernan O'Rourke": 69, "Patrick Scully": 82, "Jesse M": 57, "kackourey1": 57, "tj51-us": 67, "Max": 52, "aconti4": 52, "Nick Gockel": 58, "afriedman98": 67}}, {"round": "I'm Sorry, Officer", "standings": {"mminsch": 52, "Austin Moldovan": 59, "Mike Ardiff": 47, "Tiernan O'Rourke": 72, "Patrick Scully": 86, "Jesse M": 60, "kackourey1": 70, "tj51-us": 82, "Max": 59, "aconti4": 57, "Nick Gockel": 62, "afriedman98": 68}}, {"round": "SEASON 1 FINALE: Live Versions🤘", "standings": {"mminsch": 64, "Austin Moldovan": 67, "Mike Ardiff": 53, "Tiernan O'Rourke": 72, "Patrick Scully": 91, "Jesse M": 64, "kackourey1": 80, "tj51-us": 98, "Max": 59, "aconti4": 61, "Nick Gockel": 66, "afriedman98": 71}}], "affinity": [[0.0, 9.0, 4.0, 9.0, 10.0, 7.0, 8.0, 7.0, 1.0, 5.0, 8.0, 4.0], [9.0, 0.0, 13.0, 5.0, 10.0, 4.0, 8.0, 7.0, 7.0, 1.0, 4.0, 4.0], [6.0, 8.0, 0.0, 5.0, 8.0, 3.0, 6.0, 6.0, 3.0, 7.0, 11.0, 3.0], [5.0, 4.0, 3.0, 0.0, 9.0, 7.0, 7.0, 9.0, 5.0, 3.0, 3.0, 11.0], [3.0, 5.0, 3.0, 6.0, 0.0, 7.0, 11.0, 13.0, 6.0, 9.0, 5.0, 4.0], [3.0, 9.0, 0.0, 9.0, 7.0, 0.0, 11.0, 10.0, 8.0, 1.0, 5.0, 3.0], [6.0, 9.0, 7.0, 8.0, 6.0, 10.0, 0.0, 9.0, 3.0, 4.0, 6.0, 4.0], [5.0, 6.0, 3.0, 3.0, 8.0, 3.0, 9.0, 0.0, 11.0, 7.0, 7.0, 10.0], [3.0, 7.0, 5.0, 7.0, 4.0, 8.0, 3.0, 6.0, 0.0, 11.0, 8.0, 10.0], [6.0, 4.0, 0.0, 7.0, 17.0, 5.0, 4.0, 9.0, 7.0, 0.0, 4.0, 9.0], [8.0, 3.0, 9.0, 10.0, 5.0, 5.0, 9.0, 7.0, 2.0, 5.0, 0.0, 9.0], [10.0, 3.0, 6.0, 3.0, 7.0, 5.0, 4.0, 15.0, 6.0, 8.0, 5.0, 0.0]], "similarity": [[null, -0.056, 0.405, 0.331, 0.171, -0.27, 0.185, -0.054, -0.632, 0.254, 0.395, -0.061], [-0.056, null, -0.352, 0.005, 0.334, 0.059, 0.181, -0.312, -0.151, 0.203, -0.135, 0.229], [0.405, -0.352, null, -0.161, -0.166, -0.373, 0.05, -0.334, 0.046, 0.279, 0.041, -0.328], [0.331, 0.005, -0.161, null, 0.203, -0.025, -0.062, -0.558, -0.354, -0.023, 0.491, -0.34], [0.171, 0.334, -0.166, 0.203, null, -0.303, -0.012, 0.268, -0.107, 0.031, 0.418, -0.167], [-0.27, 0.059, -0.373, -0.025, -0.303, null, 0.085, 0.087, null, 0.087, 0.236, -0.148], [0.185, 0.181, 0.05, -0.062, -0.012, 0.085, null, -0.232, -0.225, 0.059, -0.081, -0.006], [-0.054, -0.312, -0.334, -0.558, 0.268, 0.087, -0.232, null, 0.299, 0.037, 0.014, 0.404], [-0.632, -0.151, 0.046, -0.354, -0.107, null, -0.225, 0.299, null, 0.422, -0.117, -0.006], [0.254, 0.203, 0.279, -0.023, 0.031, 0.087, 0.059, 0.037, 0.422, null, -0.072, 0.1], [0.395, -0.135, 0.041, 0.491, 0.418, 0.236, -0.081, 0.014, -0.117, -0.072, null, 0.268], [-0.061, 0.229, -0.328, -0.34, -0.167, -0.148, -0.006, 0.404, -0.006, 0.1, 0.268, null]], "twins": [{"name": "mminsch", "twin": "Mike Ardiff", "twin_r": 0.41, "nemesis": "Max", "nemesis_r": -0.63}, {"name": "Austin Moldovan", "twin": "Patrick Scully", "twin_r": 0.33, "nemesis": "Mike Ardiff", "nemesis_r": -0.35}, {"name": "Mike Ardiff", "twin": "mminsch", "twin_r": 0.41, "nemesis": "Jesse M", "nemesis_r": -0.37}, {"name": "Tiernan O'Rourke", "twin": "Nick Gockel", "twin_r": 0.49, "nemesis": "tj51-us", "nemesis_r": -0.56}, {"name": "Patrick Scully", "twin": "Nick Gockel", "twin_r": 0.42, "nemesis": "Jesse M", "nemesis_r": -0.3}, {"name": "Jesse M", "twin": "Nick Gockel", "twin_r": 0.24, "nemesis": "Mike Ardiff", "nemesis_r": -0.37}, {"name": "kackourey1", "twin": "mminsch", "twin_r": 0.18, "nemesis": "tj51-us", "nemesis_r": -0.23}, {"name": "tj51-us", "twin": "afriedman98", "twin_r": 0.4, "nemesis": "Tiernan O'Rourke", "nemesis_r": -0.56}, {"name": "Max", "twin": "aconti4", "twin_r": 0.42, "nemesis": "mminsch", "nemesis_r": -0.63}, {"name": "aconti4", "twin": "Max", "twin_r": 0.42, "nemesis": "Nick Gockel", "nemesis_r": -0.07}, {"name": "Nick Gockel", "twin": "Tiernan O'Rourke", "twin_r": 0.49, "nemesis": "Austin Moldovan", "nemesis_r": -0.13}, {"name": "afriedman98", "twin": "tj51-us", "twin_r": 0.4, "nemesis": "Tiernan O'Rourke", "nemesis_r": -0.34}], "songs": [{"title": "Fire Burning", "artist": "Sean Kingston", "submitter": "Tiernan O'Rourke", "round": "Bar Mitzvah Bangers", "points": 17, "threes": 4, "zeros": 1, "std": 1.13, "uri": "spotify:track:2oENJa1T33GJ0w8dC167G4"}, {"title": "Bulls On Parade", "artist": "Rage Against The Machine", "submitter": "Patrick Scully", "round": "Walkout song", "points": 16, "threes": 3, "zeros": 0, "std": 0.93, "uri": "spotify:track:0tZ3mElWcr74OOhKEiNz1x"}, {"title": "While My Guitar Gently Weeps", "artist": "Tom Petty, Jeff Lynne, Steve Winwood, Dhani Harrison, Prince", "submitter": "tj51-us", "round": "SEASON 1 FINALE: Live Versions🤘", "points": 16, "threes": 4, "zeros": 0, "std": 0.52, "uri": "spotify:track:7DzktdAh3zTT5Li8vam9tt"}, {"title": "Space Song", "artist": "Beach House", "submitter": "Jesse M", "round": "Songs when you’re too stoned", "points": 15, "threes": 4, "zeros": 0, "std": 0.84, "uri": "spotify:track:7H0ya83CMmgFcOhw0UB6ow"}, {"title": "Love You Like A Love Song", "artist": "Selena Gomez & The Scene", "submitter": "Patrick Scully", "round": "Guilty Pleasures", "points": 15, "threes": 4, "zeros": 1, "std": 1.25, "uri": "spotify:track:0laYHRpNTS6i8FXdupHkJ4"}, {"title": "Radar Love", "artist": "Golden Earring", "submitter": "tj51-us", "round": "I'm Sorry, Officer", "points": 15, "threes": 2, "zeros": 0, "std": 0.69, "uri": "spotify:track:4Zau4QvgyxWiWQ5KQrwL43"}, {"title": "Us and Them", "artist": "Pink Floyd", "submitter": "kackourey1", "round": "Bleedout", "points": 14, "threes": 2, "zeros": 1, "std": 1.04, "uri": "spotify:track:1TKTiKp3zbNgrBH2IwSwIx"}, {"title": "Bed Chem", "artist": "Sabrina Carpenter", "submitter": "Tiernan O'Rourke", "round": "Guilty Pleasures", "points": 14, "threes": 3, "zeros": 1, "std": 1.15, "uri": "spotify:track:1UHS8Rf6h5Ar3CDWRd3wjF"}, {"title": "The Spins", "artist": "Mac Miller, Empire Of The Sun", "submitter": "Austin Moldovan", "round": "Aux at House Party", "points": 14, "threes": 4, "zeros": 1, "std": 1.21, "uri": "spotify:track:3iEUDvanZwQhLCIqUmCR7N"}, {"title": "Oh! Sweet Nuthin' - 2015 Remaster", "artist": "The Velvet Underground", "submitter": "Max", "round": "NYC Bands", "points": 13, "threes": 1, "zeros": 1, "std": 0.88, "uri": "spotify:track:0i19MAZbyn8uTir7FprXId"}, {"title": "Life During Wartime - 2005 Remaster", "artist": "Talking Heads", "submitter": "afriedman98", "round": "NYC Bands", "points": 13, "threes": 3, "zeros": 2, "std": 1.35, "uri": "spotify:track:7CqleiaEqHVazV19P532X9"}, {"title": "Replay", "artist": "Iyaz", "submitter": "afriedman98", "round": "Bar Mitzvah Bangers", "points": 13, "threes": 3, "zeros": 1, "std": 1.21, "uri": "spotify:track:5vlEg2fT4cFWAqU5QptIpQ"}, {"title": "Lupo", "artist": "Cairobi", "submitter": "kackourey1", "round": "Songs from artists with <5K monthly listens", "points": 13, "threes": 2, "zeros": 1, "std": 1.07, "uri": "spotify:track:414FyZIjOXGyBVN5xfoGgS"}, {"title": "Kickstart My Heart", "artist": "Mötley Crüe", "submitter": "kackourey1", "round": "I'm Sorry, Officer", "points": 13, "threes": 3, "zeros": 0, "std": 0.98, "uri": "spotify:track:4Yqy0GpeDEXLibWJCZyQew"}, {"title": "My Way - 2008 Remastered", "artist": "Frank Sinatra", "submitter": "Nick Gockel", "round": "Bleedout", "points": 12, "threes": 1, "zeros": 0, "std": 0.63, "uri": "spotify:track:2YkIDPL5lGhRhomCq4S2RO"}, {"title": "Enter Sandman (Remastered)", "artist": "Metallica", "submitter": "tj51-us", "round": "Walkout song", "points": 12, "threes": 2, "zeros": 2, "std": 1.2, "uri": "spotify:track:18L6LjRgI7Uzw17NySgJgg"}, {"title": "Marooned", "artist": "Pink Floyd", "submitter": "kackourey1", "round": "Deep Cuts from BIG Artists", "points": 12, "threes": 2, "zeros": 2, "std": 1.25, "uri": "spotify:track:6bIPHR8AJG5HAcn9oF21Ma"}, {"title": "Doses & Mimosas", "artist": "Cherub", "submitter": "Patrick Scully", "round": "Aux at House Party", "points": 12, "threes": 3, "zeros": 2, "std": 1.38, "uri": "spotify:track:44CZRkOxv7UItaAUmh8PgN"}, {"title": "Knights of Cydonia - Live at Rome Olympic Stadium", "artist": "Muse", "submitter": "mminsch", "round": "SEASON 1 FINALE: Live Versions🤘", "points": 12, "threes": 3, "zeros": 1, "std": 1.25, "uri": "spotify:track:1c9IiRvi0Ehis1hDhkfohf"}, {"title": "Slow Tonight", "artist": "Tom Misch", "submitter": "Patrick Scully", "round": "2026 Releases", "points": 11, "threes": 3, "zeros": 2, "std": 1.47, "uri": "spotify:track:1CGzOkrxB9bNaMf95Nd3EF"}, {"title": "Maggot Brain", "artist": "Funkadelic", "submitter": "aconti4", "round": "Songs when you’re too stoned", "points": 11, "threes": 3, "zeros": 1, "std": 1.33, "uri": "spotify:track:5WJU527RQNyMLuKecjsL8V"}, {"title": "Red Moon", "artist": "Tom Misch", "submitter": "Max", "round": "2026 Releases", "points": 10, "threes": 2, "zeros": 3, "std": 1.17, "uri": "spotify:track:3rvc7RAtPI2KlfuClrpjhG"}, {"title": "Suntory", "artist": "John Carroll Kirby", "submitter": "Tiernan O'Rourke", "round": "2026 Releases", "points": 10, "threes": 2, "zeros": 2, "std": 1.37, "uri": "spotify:track:4ScJ0r4xvc7kty6Xsqj53a"}, {"title": "Julia - Live at Red Rocks, 5/22/21", "artist": "Mt. Joy", "submitter": "kackourey1", "round": "SEASON 1 FINALE: Live Versions🤘", "points": 10, "threes": 0, "zeros": 1, "std": 0.6, "uri": "spotify:track:7BJUPqwNZ16rTwAjBjBwM8"}, {"title": "Teach Me How to Dougie", "artist": "Cali Swag District", "submitter": "Mike Ardiff", "round": "Bar Mitzvah Bangers", "points": 9, "threes": 2, "zeros": 2, "std": 1.38, "uri": "spotify:track:61LtVmmkGr8P9I2tSPvdpf"}, {"title": "World Is Mine", "artist": "Lane 8, Kasbo, BJOERN", "submitter": "Nick Gockel", "round": "2026 Releases", "points": 9, "threes": 1, "zeros": 2, "std": 1.11, "uri": "spotify:track:0IOtFlCwTsHdekpZsaK0Ua"}, {"title": "Let Down", "artist": "Radiohead", "submitter": "Austin Moldovan", "round": "Songs when you’re too stoned", "points": 9, "threes": 1, "zeros": 1, "std": 1.05, "uri": "spotify:track:2fuYa3Lx06QQJAm0MjztKr"}, {"title": "Gotta Have It", "artist": "JAŸ-Z, Kanye West", "submitter": "Jesse M", "round": "Walkout song", "points": 9, "threes": 1, "zeros": 1, "std": 1.05, "uri": "spotify:track:2aqe2NgAwmMlPgtf1MnGoy"}, {"title": "Full of life", "artist": "Christine and the Queens", "submitter": "tj51-us", "round": "Guilty Pleasures", "points": 9, "threes": 1, "zeros": 2, "std": 1.11, "uri": "spotify:track:0GVJD9siM1HhL5gOjlDUa7"}, {"title": "Being Seen", "artist": "The Jade, Casbah 73", "submitter": "Nick Gockel", "round": "Songs from artists with <5K monthly listens", "points": 9, "threes": 1, "zeros": 2, "std": 1.22, "uri": "spotify:track:2NoR8S15jkWi7xPIw42FGK"}, {"title": "U", "artist": "Slowes", "submitter": "Patrick Scully", "round": "Songs from artists with <5K monthly listens", "points": 9, "threes": 2, "zeros": 1, "std": 1.3, "uri": "spotify:track:6t4NDjh9yl5uHuuQPMzAlH"}, {"title": "Right Above It", "artist": "Lil Wayne, Drake", "submitter": "mminsch", "round": "I'm Sorry, Officer", "points": 9, "threes": 2, "zeros": 2, "std": 1.38, "uri": "spotify:track:1kMuU3TNQvHbqvXCWBodmP"}, {"title": "Last Nite", "artist": "The Strokes", "submitter": "tj51-us", "round": "NYC Bands", "points": 8, "threes": 1, "zeros": 4, "std": 1.2, "uri": "spotify:track:3SUusuA9jH1v6PVwtYMbdv"}, {"title": "No Sleep Till Brooklyn", "artist": "Beastie Boys", "submitter": "aconti4", "round": "NYC Bands", "points": 8, "threes": 0, "zeros": 1, "std": 0.69, "uri": "spotify:track:5qxChyzKLEyoPJ5qGrdurN"}, {"title": "Simple Man", "artist": "Lynyrd Skynyrd", "submitter": "afriedman98", "round": "Bleedout", "points": 8, "threes": 2, "zeros": 2, "std": 1.37, "uri": "spotify:track:1ju7EsSGvRybSNEsRvc7qY"}, {"title": "Seaside Bar Song - Studio Outtake - 1973", "artist": "Bruce Springsteen", "submitter": "Nick Gockel", "round": "Deep Cuts from BIG Artists", "points": 8, "threes": 2, "zeros": 1, "std": 1.34, "uri": "spotify:track:0c1Hb0Tg7yA82LrHyBVmEl"}, {"title": "Rein Me In - Live At London Stadium", "artist": "Sam Fender, Olivia Dean", "submitter": "Austin Moldovan", "round": "SEASON 1 FINALE: Live Versions🤘", "points": 8, "threes": 2, "zeros": 2, "std": 1.52, "uri": "spotify:track:3sBqvaYAC9V3pB6XWYlDmm"}, {"title": "DJ Got Us Fallin' In Love (feat. Pitbull)", "artist": "USHER, Pitbull", "submitter": "mminsch", "round": "Bar Mitzvah Bangers", "points": 7, "threes": 0, "zeros": 1, "std": 0.89, "uri": "spotify:track:4356Typ82hUiFAynbLYbPn"}, {"title": "Like A G6", "artist": "Far East Movement, The Cataracs, DEV", "submitter": "tj51-us", "round": "Bar Mitzvah Bangers", "points": 7, "threes": 0, "zeros": 0, "std": 0.41, "uri": "spotify:track:4DvhkX2ic4zWkQeWMwQ2qf"}, {"title": "The End - Remastered 2009", "artist": "The Beatles", "submitter": "Patrick Scully", "round": "Bleedout", "points": 7, "threes": 1, "zeros": 2, "std": 1.34, "uri": "spotify:track:5aHHf6jrqDRb1fcBmue2kn"}, {"title": "Time in a Bottle", "artist": "Jim Croce", "submitter": "aconti4", "round": "Bleedout", "points": 7, "threes": 1, "zeros": 1, "std": 1.26, "uri": "spotify:track:7uWFUpGuEfmxYeymkV95jn"}, {"title": "Morning Dew - Live at Barton Hall, Cornell University, Ithaca, NY 5/8/77", "artist": "Grateful Dead", "submitter": "afriedman98", "round": "Songs when you’re too stoned", "points": 7, "threes": 0, "zeros": 3, "std": 1.0, "uri": "spotify:track:0shBLNwbMS8i903cWwnwln"}, {"title": "Dogs", "artist": "Pink Floyd", "submitter": "tj51-us", "round": "Songs when you’re too stoned", "points": 7, "threes": 1, "zeros": 1, "std": 1.14, "uri": "spotify:track:2jvuMDqBK04WvCYYz5qjvG"}, {"title": "Tick Tick Boom", "artist": "The Hives", "submitter": "aconti4", "round": "Walkout song", "points": 7, "threes": 1, "zeros": 1, "std": 1.26, "uri": "spotify:track:6tedQ1ZmbygqhbdcfJL7Xb"}, {"title": "U + Ur Hand", "artist": "P!nk", "submitter": "Jesse M", "round": "Guilty Pleasures", "points": 7, "threes": 1, "zeros": 0, "std": 0.96, "uri": "spotify:track:1iOJQhxKSJ7dg3Dk03yPnl"}, {"title": "Love Story (Taylor’s Version)", "artist": "Taylor Swift", "submitter": "Nick Gockel", "round": "Guilty Pleasures", "points": 7, "threes": 0, "zeros": 2, "std": 0.98, "uri": "spotify:track:3CeCwYWvdfXbZLXFhBrbnf"}, {"title": "You've Been Good to Me", "artist": "Noah Samuel", "submitter": "aconti4", "round": "Songs from artists with <5K monthly listens", "points": 7, "threes": 1, "zeros": 1, "std": 1.26, "uri": "spotify:track:0GGsFY5dcKB9WIVQ9DfKiw"}, {"title": "whatever comes my way", "artist": "Mat Cammarano", "submitter": "mminsch", "round": "Songs from artists with <5K monthly listens", "points": 7, "threes": 2, "zeros": 1, "std": 1.5, "uri": "spotify:track:36PwMmDLD4IIRpUWKytfXJ"}, {"title": "Double Vision", "artist": "Ocean Alley", "submitter": "Jesse M", "round": "Deep Cuts from BIG Artists", "points": 7, "threes": 1, "zeros": 2, "std": 1.34, "uri": "spotify:track:3mgRqpjhufvsKmaC3QDeUQ"}, {"title": "Spiderhead", "artist": "Cage The Elephant", "submitter": "Mike Ardiff", "round": "Deep Cuts from BIG Artists", "points": 7, "threes": 0, "zeros": 2, "std": 0.98, "uri": "spotify:track:5r5Lj2MkgwQJz6TaBdL865"}, {"title": "Magnetic", "artist": "The Bausa", "submitter": "Jesse M", "round": "Aux at House Party", "points": 7, "threes": 1, "zeros": 0, "std": 0.96, "uri": "spotify:track:4hFDFmMnSYZ32ssqNUOCjt"}, {"title": "Dust in a Baggie", "artist": "Billy Strings", "submitter": "Max", "round": "I'm Sorry, Officer", "points": 7, "threes": 1, "zeros": 1, "std": 1.26, "uri": "spotify:track:2Lk8XTulavagQOrYqFpGB8"}, {"title": "Lips", "artist": "The Bends", "submitter": "Tiernan O'Rourke", "round": "NYC Bands", "points": 6, "threes": 1, "zeros": 2, "std": 1.3, "uri": "spotify:track:1prjQcJmq5rR2ob723n52O"}, {"title": "Award Tour (feat. Trugoy The Dove)", "artist": "A Tribe Called Quest, Trugoy The Dove", "submitter": "Nick Gockel", "round": "NYC Bands", "points": 6, "threes": 1, "zeros": 3, "std": 1.26, "uri": "spotify:track:5YTM7OgQDt9EJAYcfHLniJ"}, {"title": "The Reason", "artist": "Hoobastank", "submitter": "Mike Ardiff", "round": "Bleedout", "points": 6, "threes": 2, "zeros": 1, "std": 1.73, "uri": "spotify:track:58AwxWLaRHn2lTqqH9dLkU"}, {"title": "PRIDE.", "artist": "Kendrick Lamar", "submitter": "Patrick Scully", "round": "Songs when you’re too stoned", "points": 6, "threes": 1, "zeros": 3, "std": 1.26, "uri": "spotify:track:6IZvVAP7VPPnsGX6bvgkqg"}, {"title": "Many Men (Wish Death)", "artist": "50 Cent", "submitter": "afriedman98", "round": "Walkout song", "points": 6, "threes": 0, "zeros": 0, "std": 0.58, "uri": "spotify:track:2I9foKseoFQh07p6sD2voE"}, {"title": "I Walk Alone (Batista)", "artist": "WWE, Saliva", "submitter": "Max", "round": "Walkout song", "points": 6, "threes": 2, "zeros": 0, "std": 0.0, "uri": "spotify:track:3cyX3DY6dvKJjYTvjB3d2Q"}, {"title": "Umbrella", "artist": "Rihanna, JAŸ-Z", "submitter": "kackourey1", "round": "Guilty Pleasures", "points": 6, "threes": 1, "zeros": 4, "std": 1.21, "uri": "spotify:track:49FYlytm3dAAraYgpoJZux"}, {"title": "Teenage Wildlife - 2017 Remaster", "artist": "David Bowie", "submitter": "Patrick Scully", "round": "Deep Cuts from BIG Artists", "points": 6, "threes": 1, "zeros": 1, "std": 1.29, "uri": "spotify:track:57NAaXLQGp5ZgEvpVOYtFe"}, {"title": "One Rainy Wish", "artist": "Jimi Hendrix", "submitter": "afriedman98", "round": "Deep Cuts from BIG Artists", "points": 6, "threes": 2, "zeros": 1, "std": 1.73, "uri": "spotify:track:5Zyv0v4rPcrXjkaeImuodv"}, {"title": "Walking On A Dream", "artist": "Empire Of The Sun", "submitter": "Tiernan O'Rourke", "round": "Aux at House Party", "points": 6, "threes": 0, "zeros": 1, "std": 1.0, "uri": "spotify:track:5r5cp9IpziiIsR6b93vcnQ"}, {"title": "Let It Happen", "artist": "Tame Impala", "submitter": "Austin Moldovan", "round": "I'm Sorry, Officer", "points": 6, "threes": 2, "zeros": 1, "std": 1.73, "uri": "spotify:track:2X485T9Z5Ly0xyaghN73ed"}, {"title": "Sunday Bloody Sunday - Live", "artist": "U2", "submitter": "Mike Ardiff", "round": "SEASON 1 FINALE: Live Versions🤘", "points": 6, "threes": 1, "zeros": 3, "std": 1.26, "uri": "spotify:track:3Dm4bpRoGKlmfd98Qp7cVK"}, {"title": "Rest My Chemistry", "artist": "Interpol", "submitter": "Jesse M", "round": "NYC Bands", "points": 5, "threes": 0, "zeros": 4, "std": 0.74, "uri": "spotify:track:2O5UcpKolgLT8l8yAvEmID"}, {"title": "No Hands (feat. Roscoe Dash & Wale)", "artist": "Waka Flocka Flame, Roscoe Dash, Wale", "submitter": "Max", "round": "Bar Mitzvah Bangers", "points": 5, "threes": 1, "zeros": 1, "std": 1.53, "uri": "spotify:track:03tqyYWC9Um2ZqU0ZN849H"}, {"title": "Yes", "artist": "LMFAO", "submitter": "Austin Moldovan", "round": "Bar Mitzvah Bangers", "points": 5, "threes": 1, "zeros": 2, "std": 1.5, "uri": "spotify:track:0Rdfu7NQubmGmYz90usRCU"}, {"title": "Nutshell", "artist": "Alice In Chains", "submitter": "Austin Moldovan", "round": "Bleedout", "points": 5, "threes": 1, "zeros": 2, "std": 1.22, "uri": "spotify:track:2JuasWPUodaUxf5nwNpciQ"}, {"title": "don't fear the reaper", "artist": "Gus Black", "submitter": "Max", "round": "Bleedout", "points": 5, "threes": 0, "zeros": 2, "std": 0.75, "uri": "spotify:track:3SvDodRo8V3tX3pEr6X0Mi"}, {"title": "Bitter Fruit", "artist": "Young the Giant", "submitter": "mminsch", "round": "2026 Releases", "points": 5, "threes": 0, "zeros": 2, "std": 1.0, "uri": "spotify:track:5FT5JjlKQuBlrYfLxRfq5p"}, {"title": "SHADES OF BLUE", "artist": "John Summit, Devault, Julia Church", "submitter": "Austin Moldovan", "round": "2026 Releases", "points": 5, "threes": 1, "zeros": 3, "std": 1.41, "uri": "spotify:track:6Pr51Pbeeu9PXskLUBfaBf"}, {"title": "Love on Time - The Grand Street Sessions", "artist": "The Band Memo", "submitter": "tj51-us", "round": "2026 Releases", "points": 5, "threes": 1, "zeros": 2, "std": 1.22, "uri": "spotify:track:7eWfigxkKI4q4KEtLySxO8"}, {"title": "Your Hand In Mine - Remastered", "artist": "Explosions In The Sky", "submitter": "Tiernan O'Rourke", "round": "Songs when you’re too stoned", "points": 5, "threes": 1, "zeros": 0, "std": 0.71, "uri": "spotify:track:4sYn64V9gqP6bpkOGw5B9k"}, {"title": "Comfortably Numb", "artist": "Pink Floyd", "submitter": "Mike Ardiff", "round": "Songs when you’re too stoned", "points": 5, "threes": 0, "zeros": 1, "std": 0.96, "uri": "spotify:track:5HNCy40Ni5BZJFw1TKzRsC"}, {"title": "We Are The People - southstar Remix", "artist": "Empire Of The Sun, southstar", "submitter": "Tiernan O'Rourke", "round": "Walkout song", "points": 5, "threes": 1, "zeros": 2, "std": 1.5, "uri": "spotify:track:2EUaUoiIto2Iktf4Yd8C5r"}, {"title": "Animal I Have Become", "artist": "Three Days Grace", "submitter": "Austin Moldovan", "round": "Walkout song", "points": 5, "threes": 1, "zeros": 0, "std": 1.15, "uri": "spotify:track:56sk7jBpZV0CD31G9hEU3b"}, {"title": "Does He Ever Think Of Me?", "artist": "Lady", "submitter": "Mike Ardiff", "round": "Songs from artists with <5K monthly listens", "points": 5, "threes": 1, "zeros": 2, "std": 1.5, "uri": "spotify:track:3SxuWJBidEslruozDYn4pA"}, {"title": "Take Me To The Beach", "artist": "The Douglases", "submitter": "Jesse M", "round": "Songs from artists with <5K monthly listens", "points": 5, "threes": 1, "zeros": 3, "std": 1.17, "uri": "spotify:track:4T2D0xMdRHznnP8LTna9hb"}, {"title": "No Other", "artist": "Telephone House", "submitter": "tj51-us", "round": "Songs from artists with <5K monthly listens", "points": 5, "threes": 0, "zeros": 3, "std": 0.76, "uri": "spotify:track:5D6fsACv58YL0ZBz3dai88"}, {"title": "Lady Writer", "artist": "Dire Straits", "submitter": "tj51-us", "round": "Deep Cuts from BIG Artists", "points": 5, "threes": 0, "zeros": 2, "std": 0.75, "uri": "spotify:track:3mwFncaI2HBczQ92GP9MQF"}, {"title": "Teenage Dirtbag", "artist": "Wheatus", "submitter": "tj51-us", "round": "Aux at House Party", "points": 5, "threes": 0, "zeros": 1, "std": 0.96, "uri": "spotify:track:25FTMokYEbEWHEdss5JLZS"}, {"title": "Stay", "artist": "FISHER", "submitter": "Max", "round": "Aux at House Party", "points": 5, "threes": 1, "zeros": 1, "std": 1.26, "uri": "spotify:track:2meQtvGUcrqgEj4lTmQgfd"}, {"title": "The Look", "artist": "Metronomy", "submitter": "mminsch", "round": "Aux at House Party", "points": 5, "threes": 1, "zeros": 3, "std": 1.41, "uri": "spotify:track:6zfczP87XO2SxWlQtnjFNa"}, {"title": "Hot for Teacher - 2015 Remaster", "artist": "Van Halen", "submitter": "aconti4", "round": "I'm Sorry, Officer", "points": 5, "threes": 0, "zeros": 0, "std": 0.58, "uri": "spotify:track:6QDbGdbJ57Mtkflsg42WV5"}, {"title": "Crosseyed and Painless - Live", "artist": "Talking Heads", "submitter": "Patrick Scully", "round": "SEASON 1 FINALE: Live Versions🤘", "points": 5, "threes": 0, "zeros": 1, "std": 0.96, "uri": "spotify:track:16tRLWoOw8SWXoMem3rENi"}, {"title": "Crusades", "artist": "Geese", "submitter": "Mike Ardiff", "round": "NYC Bands", "points": 4, "threes": 1, "zeros": 2, "std": 1.41, "uri": "spotify:track:1m6aehT6ZJkTG89OkV7lAo"}, {"title": "Juicy - 2007 Remaster", "artist": "The Notorious B.I.G.", "submitter": "Austin Moldovan", "round": "NYC Bands", "points": 4, "threes": 1, "zeros": 4, "std": 1.21, "uri": "spotify:track:2b7FqlHc3JrzlYtGEkzq22"}, {"title": "Kiss Me Thru The Phone", "artist": "Soulja Boy, Sammie", "submitter": "kackourey1", "round": "Bar Mitzvah Bangers", "points": 4, "threes": 1, "zeros": 1, "std": 1.53, "uri": "spotify:track:2q4rjDy9WhaN3o9MvDbO21"}, {"title": "The End", "artist": "The Doors", "submitter": "tj51-us", "round": "Bleedout", "points": 4, "threes": 1, "zeros": 2, "std": 1.41, "uri": "spotify:track:5UgT7w6zVZjP3oyawMzbiK"}, {"title": "Future Soul", "artist": "Tedeschi Trucks Band", "submitter": "afriedman98", "round": "2026 Releases", "points": 4, "threes": 0, "zeros": 4, "std": 0.79, "uri": "spotify:track:22g6ynqvlLeCWbSivatCBT"}, {"title": "Where Is My Mind?", "artist": "Pixies", "submitter": "mminsch", "round": "Songs when you’re too stoned", "points": 4, "threes": 1, "zeros": 1, "std": 1.53, "uri": "spotify:track:0KzAbK6nItSqNh8q70tb0K"}, {"title": "Plastic Hearts", "artist": "Miley Cyrus", "submitter": "mminsch", "round": "Guilty Pleasures", "points": 4, "threes": 1, "zeros": 1, "std": 1.53, "uri": "spotify:track:6qCsKKS7Ol63SJW3LOIX5R"}, {"title": "Don't Speak", "artist": "No Doubt", "submitter": "Mike Ardiff", "round": "Guilty Pleasures", "points": 4, "threes": 1, "zeros": 3, "std": 1.3, "uri": "spotify:track:6urCAbunOQI4bLhmGpX7iS"}, {"title": "Expansions", "artist": "Lonnie Liston Smith and the Cosmic Echoes", "submitter": "Max", "round": "Songs from artists with <5K monthly listens", "points": 4, "threes": 1, "zeros": 2, "std": 1.41, "uri": "spotify:track:2fUc2hItkc4OJjFRYhoDDw"}, {"title": "Strange Roots & Bad Seeds", "artist": "The Sweet Peach Band", "submitter": "afriedman98", "round": "Songs from artists with <5K monthly listens", "points": 4, "threes": 1, "zeros": 4, "std": 1.21, "uri": "spotify:track:34mYzpO7kIZYwv3rft29cX"}, {"title": "miro", "artist": "berlioz, Ted Jasper", "submitter": "Max", "round": "Deep Cuts from BIG Artists", "points": 4, "threes": 1, "zeros": 2, "std": 1.41, "uri": "spotify:track:0kRMltaFIzcXkSbWZVBgMM"}, {"title": "First Light", "artist": "Hozier", "submitter": "mminsch", "round": "Deep Cuts from BIG Artists", "points": 4, "threes": 1, "zeros": 1, "std": 1.53, "uri": "spotify:track:0xCYHtz6bHgKY9zqP7Yciu"}, {"title": "Keeping the Faith", "artist": "Billy Joel", "submitter": "aconti4", "round": "Deep Cuts from BIG Artists", "points": 4, "threes": 1, "zeros": 1, "std": 1.53, "uri": "spotify:track:3nulzAA8PNw1nZcUbrNxcf"}, {"title": "Beamer, Benz, Or Bentley", "artist": "Lloyd Banks, Juelz Santana", "submitter": "afriedman98", "round": "Aux at House Party", "points": 4, "threes": 1, "zeros": 2, "std": 1.41, "uri": "spotify:track:0cNJ3huiV99wvUN1tmQLTL"}, {"title": "Ace of Spades", "artist": "Motörhead", "submitter": "Nick Gockel", "round": "I'm Sorry, Officer", "points": 4, "threes": 1, "zeros": 0, "std": 1.41, "uri": "spotify:track:3CIOopLwvyMvXk97ZEksKO"}, {"title": "Cheap Beer", "artist": "FIDLAR", "submitter": "Patrick Scully", "round": "I'm Sorry, Officer", "points": 4, "threes": 1, "zeros": 1, "std": 1.53, "uri": "spotify:track:4jxO01Fwpnkd5y5HjaJ6Nk"}, {"title": "Half Full Glass Of Wine - Live", "artist": "Tame Impala", "submitter": "aconti4", "round": "SEASON 1 FINALE: Live Versions🤘", "points": 4, "threes": 0, "zeros": 2, "std": 1.15, "uri": "spotify:track:0vUjASEiv1JHaekO7YKrjP"}, {"title": "Astrovan - Live at Red Rocks, 5/22/21", "artist": "Mt. Joy", "submitter": "Nick Gockel", "round": "SEASON 1 FINALE: Live Versions🤘", "points": 4, "threes": 1, "zeros": 3, "std": 1.3, "uri": "spotify:track:2sebUhnelbxOntASGQ5Gvw"}, {"title": "Heart Of Glass (Live from the iHeart Festival)", "artist": "Miley Cyrus", "submitter": "Jesse M", "round": "SEASON 1 FINALE: Live Versions🤘", "points": 4, "threes": 0, "zeros": 3, "std": 1.1, "uri": "spotify:track:5GK1GYXH16RdfmltogHhAk"}, {"title": "Black Cow", "artist": "Steely Dan", "submitter": "mminsch", "round": "NYC Bands", "points": 3, "threes": 1, "zeros": 3, "std": 1.5, "uri": "spotify:track:1he20mKw1eq2OVp1BKBlpt"}, {"title": "This Must Be the Place (Naive Melody) - 2005 Remaster", "artist": "Talking Heads", "submitter": "Tiernan O'Rourke", "round": "Bleedout", "points": 3, "threes": 1, "zeros": 3, "std": 1.5, "uri": "spotify:track:6aBUnkXuCEQQHAlTokv9or"}, {"title": "Dive Into Me", "artist": "Alok, Khalid", "submitter": "kackourey1", "round": "2026 Releases", "points": 3, "threes": 1, "zeros": 2, "std": 1.73, "uri": "spotify:track:2y3qIbsaOPaj0xKv20rbOQ"}, {"title": "Turning (Flume Remix)", "artist": "Collarbones, Flume", "submitter": "Nick Gockel", "round": "Songs when you’re too stoned", "points": 3, "threes": 0, "zeros": 0, "std": 0.71, "uri": "spotify:track:0Vilpbzky3sA9flPQ8NGxL"}, {"title": "Hush", "artist": "Deep Purple", "submitter": "Nick Gockel", "round": "Walkout song", "points": 3, "threes": 1, "zeros": 2, "std": 1.73, "uri": "spotify:track:0NcpDHxwyI39iZhhuMya4j"}, {"title": "Can't Stop", "artist": "Red Hot Chili Peppers", "submitter": "mminsch", "round": "Walkout song", "points": 3, "threes": 0, "zeros": 2, "std": 0.96, "uri": "spotify:track:3ZOEytgrvLwQaqXreDs2Jx"}, {"title": "The Swan", "artist": "Catriona McKay, Chris Stout, Alasdair MacCuish", "submitter": "Tiernan O'Rourke", "round": "Songs from artists with <5K monthly listens", "points": 3, "threes": 0, "zeros": 4, "std": 0.84, "uri": "spotify:track:59hNh1I7FiUmvC711didQ0"}, {"title": "Kody", "artist": "Matchbox Twenty", "submitter": "Austin Moldovan", "round": "Deep Cuts from BIG Artists", "points": 3, "threes": 0, "zeros": 2, "std": 0.96, "uri": "spotify:track:3T4XoaK3RZ3XTEDgeZRV1T"}, {"title": "I Gotta Feeling", "artist": "Black Eyed Peas", "submitter": "Mike Ardiff", "round": "Aux at House Party", "points": 3, "threes": 0, "zeros": 1, "std": 1.0, "uri": "spotify:track:2H1047e0oMSj10dgp7p2VG"}, {"title": "Your Love - Diplo Remix", "artist": "The Outfield, Diplo", "submitter": "kackourey1", "round": "Aux at House Party", "points": 3, "threes": 0, "zeros": 1, "std": 1.0, "uri": "spotify:track:4R3BIyY00WxYVZOmgrFp1Y"}, {"title": "Don’t Go Mad (feat. Seinabo Sey)", "artist": "Swedish House Mafia, Seinabo Sey", "submitter": "Jesse M", "round": "I'm Sorry, Officer", "points": 3, "threes": 0, "zeros": 1, "std": 1.0, "uri": "spotify:track:3Cl8IGVb7E63EDIXTn5Pk7"}, {"title": "Wet Sand", "artist": "Red Hot Chili Peppers", "submitter": "Tiernan O'Rourke", "round": "I'm Sorry, Officer", "points": 3, "threes": 0, "zeros": 2, "std": 0.96, "uri": "spotify:track:3L2Nyi3T7XabH8EEZFLDdX"}, {"title": "Ophelia - Concert Version", "artist": "The Band", "submitter": "afriedman98", "round": "SEASON 1 FINALE: Live Versions🤘", "points": 3, "threes": 1, "zeros": 3, "std": 1.5, "uri": "spotify:track:2qIgDgGZRioeK9OMatAPYq"}, {"title": "back to friends", "artist": "sombr", "submitter": "kackourey1", "round": "NYC Bands", "points": 2, "threes": 0, "zeros": 3, "std": 0.55, "uri": "spotify:track:0FTmksd2dxiE5e3rWyJXs6"}, {"title": "Sexy And I Know It", "artist": "LMFAO", "submitter": "aconti4", "round": "Bar Mitzvah Bangers", "points": 2, "threes": 0, "zeros": 1, "std": 1.41, "uri": "spotify:track:0obBFrPYkSoBJbvHfUIhkv"}, {"title": "Hotel Room Service", "artist": "Pitbull", "submitter": "Jesse M", "round": "Bar Mitzvah Bangers", "points": 2, "threes": 0, "zeros": 1, "std": 1.41, "uri": "spotify:track:6Rb0ptOEjBjPPQUlQtQGbL"}, {"title": "Going Shopping", "artist": "The Strokes", "submitter": "Mike Ardiff", "round": "2026 Releases", "points": 2, "threes": 0, "zeros": 4, "std": 0.89, "uri": "spotify:track:4dUOhTTMy4ITIbNQKPKYFP"}, {"title": "Thinkin Bout You", "artist": "Flea", "submitter": "aconti4", "round": "2026 Releases", "points": 2, "threes": 0, "zeros": 3, "std": 1.0, "uri": "spotify:track:4LiSdLjUXbS4daVzBJCTwH"}, {"title": "Pink Pony Club", "artist": "Chappell Roan", "submitter": "afriedman98", "round": "Guilty Pleasures", "points": 2, "threes": 0, "zeros": 1, "std": 1.41, "uri": "spotify:track:1k2pQc5i348DCHwbn5KTdc"}, {"title": "Pink Pony Club", "artist": "vunes", "submitter": "aconti4", "round": "Guilty Pleasures", "points": 2, "threes": 0, "zeros": 4, "std": 0.89, "uri": "spotify:track:2iSRXgszRPCe10kJIzlrI3"}, {"title": "Smack That", "artist": "Akon, Eminem", "submitter": "Austin Moldovan", "round": "Guilty Pleasures", "points": 2, "threes": 0, "zeros": 3, "std": 1.0, "uri": "spotify:track:2kQuhkFX7uSVepCD3h29g5"}, {"title": "Blue (Da Ba Dee) - Gabry Ponte Video Edit", "artist": "Eiffel 65, Gabry Ponte", "submitter": "aconti4", "round": "Aux at House Party", "points": 2, "threes": 0, "zeros": 1, "std": 0.58, "uri": "spotify:track:7lMIJ4EFWRVoAIPDpeGyM3"}, {"title": "You! Me! Dancing! - Remastered", "artist": "Los Campesinos!", "submitter": "Mike Ardiff", "round": "I'm Sorry, Officer", "points": 2, "threes": 0, "zeros": 1, "std": 0.58, "uri": "spotify:track:0BiYKvf5gJ9bGNJnngyDkU"}, {"title": "Yerushalayim - Live Version", "artist": "Yerachmiel Begun & The Miami Boys Choir", "submitter": "Nick Gockel", "round": "Bar Mitzvah Bangers", "points": 1, "threes": 0, "zeros": 3, "std": 0.5, "uri": "spotify:track:0edWjtiyrT31785vfCnXgc"}, {"title": "Bad Day", "artist": "Alvin & The Chipmunks", "submitter": "mminsch", "round": "Bleedout", "points": 1, "threes": 0, "zeros": 5, "std": 0.41, "uri": "spotify:track:2uXvmqJCWcstMyW33aJPks"}, {"title": "Nights Like This", "artist": "American Fraternity", "submitter": "Austin Moldovan", "round": "Songs from artists with <5K monthly listens", "points": 1, "threes": 0, "zeros": 2, "std": 0.58, "uri": "spotify:track:486NW2GlC7m1SHlKjJBCeo"}, {"title": "Lawyers, Guns and Money", "artist": "Warren Zevon", "submitter": "afriedman98", "round": "I'm Sorry, Officer", "points": 1, "threes": 0, "zeros": 2, "std": 0.58, "uri": "spotify:track:64dHj8ZxaI2Wj0brEehVMN"}, {"title": "Step", "artist": "Vampire Weekend", "submitter": "Patrick Scully", "round": "NYC Bands", "points": 0, "threes": 0, "zeros": 3, "std": 0.0, "uri": "spotify:track:607EA1HsuzrqqaPuxyNqpD"}, {"title": "Ridin' Solo", "artist": "Jason Derulo", "submitter": "Patrick Scully", "round": "Bar Mitzvah Bangers", "points": 0, "threes": 0, "zeros": 2, "std": 0.0, "uri": "spotify:track:6BaxqcoEM9r3LXisTyJjST"}, {"title": "I Am the Highway", "artist": "Audioslave", "submitter": "Jesse M", "round": "Bleedout", "points": 0, "threes": 0, "zeros": 2, "std": 0.0, "uri": "spotify:track:3bwAS8cN7Xtzvv5UurJOOX"}, {"title": "My Love - Rework", "artist": "it's murph", "submitter": "Jesse M", "round": "2026 Releases", "points": 0, "threes": 0, "zeros": 4, "std": 0.0, "uri": "spotify:track:6q6GR1UxIkyaVJuUNYtEjw"}, {"title": "Stadium Rave", "artist": "Spongebob Squarepants", "submitter": "kackourey1", "round": "Songs when you’re too stoned", "points": 0, "threes": 0, "zeros": 1, "std": 0, "uri": "spotify:track:1Ef6RP9JhfkACpYhpLCmFZ"}, {"title": "Tune Down", "artist": "Chris Joss", "submitter": "Max", "round": "Songs when you’re too stoned", "points": 0, "threes": 0, "zeros": 2, "std": 0.0, "uri": "spotify:track:442ekDJOfQ2Hw1ds3NJvdk"}, {"title": "Sirius", "artist": "Armin van Buuren, AVIRA", "submitter": "kackourey1", "round": "Walkout song", "points": 0, "threes": 0, "zeros": 3, "std": 0.0, "uri": "spotify:track:0eiKVxNFoT6XBlfwJDB7c3"}, {"title": "Laid", "artist": "James", "submitter": "Mike Ardiff", "round": "Walkout song", "points": 0, "threes": 0, "zeros": 2, "std": 0.0, "uri": "spotify:track:2CdS3DRqWR5LAhy4hM5X9W"}, {"title": "Typical Story", "artist": "Hobo Johnson", "submitter": "Max", "round": "Guilty Pleasures", "points": 0, "threes": 0, "zeros": 4, "std": 0.0, "uri": "spotify:track:3EY1vEkydU2oguC17jzhTZ"}, {"title": "Caroline", "artist": "Aminé", "submitter": "Nick Gockel", "round": "Aux at House Party", "points": 0, "threes": 0, "zeros": 1, "std": 0, "uri": "spotify:track:5hTpBe8h35rJ67eAWHQsJx"}, {"title": "Silver Lining - Live at Red Rocks, 5/22/21", "artist": "Mt. Joy", "submitter": "Tiernan O'Rourke", "round": "SEASON 1 FINALE: Live Versions🤘", "points": 0, "threes": 0, "zeros": 1, "std": 0, "uri": "spotify:track:25CR17r3Ccs7netll5l4CJ"}, {"title": "Tiny Little Robots - Live From The Vic In Chicago", "artist": "Cage The Elephant", "submitter": "Max", "round": "SEASON 1 FINALE: Live Versions🤘", "points": 0, "threes": 0, "zeros": 2, "std": 0.0, "uri": "spotify:track:6KPs78JXlP9cA4OO236dSj"}], "contrarian": [{"name": "kackourey1", "score": 0.884}, {"name": "aconti4", "score": 0.873}, {"name": "Jesse M", "score": 0.867}, {"name": "Max", "score": 0.862}, {"name": "Nick Gockel", "score": 0.844}, {"name": "tj51-us", "score": 0.843}, {"name": "Mike Ardiff", "score": 0.84}, {"name": "Tiernan O'Rourke", "score": 0.832}, {"name": "mminsch", "score": 0.786}, {"name": "afriedman98", "score": 0.783}, {"name": "Austin Moldovan", "score": 0.771}, {"name": "Patrick Scully", "score": 0.758}], "kingmaker": [{"name": "mminsch", "hit": 6, "total": 12, "rate": 0.5}, {"name": "Patrick Scully", "hit": 5, "total": 11, "rate": 0.45}, {"name": "afriedman98", "hit": 4, "total": 12, "rate": 0.33}, {"name": "Nick Gockel", "hit": 4, "total": 12, "rate": 0.33}, {"name": "tj51-us", "hit": 4, "total": 12, "rate": 0.33}, {"name": "aconti4", "hit": 4, "total": 12, "rate": 0.33}, {"name": "Tiernan O'Rourke", "hit": 2, "total": 10, "rate": 0.2}, {"name": "Mike Ardiff", "hit": 2, "total": 11, "rate": 0.18}, {"name": "Austin Moldovan", "hit": 2, "total": 12, "rate": 0.17}, {"name": "Max", "hit": 1, "total": 12, "rate": 0.08}, {"name": "kackourey1", "hit": 1, "total": 12, "rate": 0.08}, {"name": "Jesse M", "hit": 0, "total": 11, "rate": 0.0}]};
+const SHORT = n => {
+  if(n.includes(' ')) return n.split(' ')[0];
+  return n.length>10 ? n.slice(0,10) : n;
+};
+const PAL = ['#ffae57','#46e3cb','#ff5c93','#9b8cff','#ffd089','#5ad1ff','#ff8a2b','#c08bff','#7bf0c8','#ff9bbf','#a0e85c','#ffc04d'];
+const colorOf = {}; DATA.players.forEach((p,i)=>colorOf[p]=PAL[i%PAL.length]);
+
+/* ---------- HERO ---------- */
+(function(){
+  const c=DATA.standings[0];
+  document.getElementById('champ').innerHTML=
+    `<div class="crown">👑</div><div><div class="who">${c.name}</div>
+     <div class="sub">Season 1 Champion</div></div>
+     <div class="pts"><div class="v">${c.total}</div><div class="k">points</div></div>`;
+  const totalVotes=DATA.songs.reduce((a,s)=>a+s.threes+s.zeros,0);
+  const hs=[['12','players'],['12','rounds'],['143','songs'],[DATA.standings[0].total,'top score'],['3·2·1','per vote']];
+  document.getElementById('hstats').innerHTML=hs.map(([n,l])=>
+    `<div class="hstat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  const names=DATA.rounds.map(r=>r.name);
+  const track=names.map(n=>`${n} <b>·</b>`).join(' ');
+  document.getElementById('mq').innerHTML=track+' '+track;
+})();
+
+/* ---------- NAV / TABS ---------- */
+const TABS=[['standings','Standings'],['race','Season Arc'],['graph','Taste Graph'],
+  ['affinity','Affinity'],['rounds','Rounds'],['songs','Superlatives'],['personas','Personalities']];
+const nav=document.getElementById('nav');
+let current='standings';
+TABS.forEach(([id,label],i)=>{
+  const b=document.createElement('button');
+  b.className='tab'+(i===0?' on':'');b.textContent=label;b.dataset.t=id;
+  b.onclick=()=>switchTab(id);nav.appendChild(b);
+});
+const rendered={standings:true};
+function switchTab(id){
+  current=id;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.t===id));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
+  if(!rendered[id]){rendered[id]=true;RENDER[id]&&RENDER[id]();}
+  if(id==='graph'){startGraph();} 
+  window.scrollTo({top:document.querySelector('nav').offsetTop-1,behavior:'smooth'});
+}
+
+/* ---------- STANDINGS ---------- */
+function renderStandings(){
+  const max=DATA.standings[0].total;
+  document.getElementById('vu').innerHTML=DATA.standings.map((s,i)=>{
+    const w=(s.total/max*100).toFixed(1);
+    return `<div class="row r${i+1}">
+      <div class="rank">${i+1}</div>
+      <div class="pname"><span>${s.name}</span></div>
+      <div class="meter"><div class="fill" style="width:0" data-w="${w}"></div></div>
+      <div class="tot">${s.total}</div>
+    </div>
+    <div class="meta"><span>avg <b>${s.avg}</b>/song</span><span>best <b>${s.best}</b></span><span>worst <b>${s.worst}</b></span></div>`;
+  }).join('');
+  requestAnimationFrame(()=>setTimeout(()=>{
+    document.querySelectorAll('#vu .fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  },80));
+}
+
+/* ---------- RACE ---------- */
+function renderRace(){
+  const svg=document.getElementById('racechart');
+  const W=940,H=460,pl=44,pr=18,pt=20,pb=46;
+  const rounds=DATA.race.length;
+  const maxY=Math.max(...DATA.race.map(r=>Math.max(...Object.values(r.standings))));
+  const xa=i=>pl+(W-pl-pr)*(i/(rounds-1));
+  const ya=v=>H-pb-(H-pt-pb)*(v/maxY);
+  let g='';
+  // grid
+  for(let k=0;k<=4;k++){const yy=pt+(H-pt-pb)*k/4;const val=Math.round(maxY*(1-k/4));
+    g+=`<line x1="${pl}" y1="${yy}" x2="${W-pr}" y2="${yy}" stroke="rgba(255,255,255,.06)"/>
+        <text x="${pl-8}" y="${yy+4}" fill="#6f6794" font-size="11" font-family="Space Mono" text-anchor="end">${val}</text>`;}
+  DATA.rounds.forEach((r,i)=>{ if(i%2===0||i===rounds-1){
+    g+=`<text x="${xa(i)}" y="${H-pb+22}" fill="#6f6794" font-size="10" font-family="Space Mono" text-anchor="middle">R${i+1}</text>`;}});
+  const lines={};
+  DATA.players.forEach(p=>{
+    const pts=DATA.race.map((r,i)=>`${xa(i)},${ya(r.standings[p])}`).join(' ');
+    lines[p]=pts;
+    g+=`<polyline class="rl" data-p="${p}" points="${pts}" fill="none"
+        stroke="${colorOf[p]}" stroke-width="1.4" opacity=".18"
+        stroke-linejoin="round" stroke-linecap="round"/>`;
+  });
+  svg.innerHTML=g;
+  const leg=document.getElementById('racelegend');
+  leg.innerHTML=DATA.players.map(p=>
+    `<span class="lg" data-p="${p}" style="border-color:${colorOf[p]}55">${p}</span>`).join('');
+  let active=DATA.standings[0].name;
+  function setActive(p){
+    active=p;
+    svg.querySelectorAll('.rl').forEach(l=>{
+      const on=l.dataset.p===p;
+      l.setAttribute('opacity',on?'1':'.1');
+      l.setAttribute('stroke-width',on?'3':'1.2');
+    });
+    // bring active to front
+    const el=svg.querySelector(`.rl[data-p="${CSS.escape(p)}"]`);el&&svg.appendChild(el);
+    leg.querySelectorAll('.lg').forEach(l=>{
+      const on=l.dataset.p===p;l.classList.toggle('on',on);
+      l.style.background=on?colorOf[p]:'';l.style.borderColor=on?colorOf[p]:colorOf[l.dataset.p]+'55';
+    });
+  }
+  leg.querySelectorAll('.lg').forEach(l=>l.onclick=()=>setActive(l.dataset.p));
+  setActive(active);
+}
+
+/* ---------- TASTE GRAPH ---------- */
+let graphStarted=false,raf=null;
+function startGraph(){ if(graphStarted){return;} graphStarted=true; initGraph(); }
+function initGraph(){
+  const cv=document.getElementById('graph');
+  const ctx=cv.getContext('2d');
+  const card=cv.parentElement;
+  let Wc,Hc,DPR=Math.min(window.devicePixelRatio||1,2);
+  const N=DATA.players.length;
+  const sim=DATA.similarity;
+  // nodes
+  const tot={}; DATA.standings.forEach(s=>tot[s.name]=s.total);
+  const maxTot=DATA.standings[0].total;
+  const nodes=DATA.players.map((p,i)=>({i,name:p,x:0,y:0,vx:0,vy:0,
+     r:9+ (tot[p]/maxTot)*13, you:false}));
+  // edges (only meaningful positive alignment)
+  const edges=[];
+  for(let a=0;a<N;a++)for(let b=a+1;b<N;b++){
+    const s=sim[a][b]; if(s!==null&&s>0.05) edges.push({a,b,s});
+  }
+  function size(){
+    Wc=card.clientWidth; Hc=Math.max(420,Math.min(560,Wc*0.62));
+    cv.width=Wc*DPR;cv.height=Hc*DPR;cv.style.height=Hc+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  size();
+  // seed positions on a circle
+  nodes.forEach((n,i)=>{const a=i/N*Math.PI*2;n.x=Wc/2+Math.cos(a)*Wc*0.26;n.y=Hc/2+Math.sin(a)*Hc*0.30;});
+  let sel=null,hover=null,drag=null;
+  function tick(){
+    // repulsion
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
+      let dx=nodes[j].x-nodes[i].x,dy=nodes[j].y-nodes[i].y;
+      let d2=dx*dx+dy*dy||1,d=Math.sqrt(d2);
+      let f=2600/d2; let fx=dx/d*f,fy=dy/d*f;
+      nodes[i].vx-=fx;nodes[i].vy-=fy;nodes[j].vx+=fx;nodes[j].vy+=fy;
+    }
+    // spring along edges; ideal length shorter for higher similarity
+    edges.forEach(e=>{
+      const A=nodes[e.a],B=nodes[e.b];
+      let dx=B.x-A.x,dy=B.y-A.y,d=Math.sqrt(dx*dx+dy*dy)||1;
+      const ideal=70+(1-Math.min(1,Math.max(0,e.s)))*150;
+      let f=(d-ideal)*0.012*(0.4+e.s);
+      let fx=dx/d*f,fy=dy/d*f;
+      A.vx+=fx;A.vy+=fy;B.vx-=fx;B.vy-=fy;
+    });
+    // gravity to center
+    nodes.forEach(n=>{n.vx+=(Wc/2-n.x)*0.004;n.vy+=(Hc/2-n.y)*0.004;});
+    nodes.forEach(n=>{
+      if(n===drag)return;
+      n.vx*=0.86;n.vy*=0.86;n.x+=n.vx;n.y+=n.vy;
+      n.x=Math.max(n.r+6,Math.min(Wc-n.r-6,n.x));
+      n.y=Math.max(n.r+6,Math.min(Hc-n.r-6,n.y));
+    });
+  }
+  function draw(){
+    ctx.clearRect(0,0,Wc,Hc);
+    const focus=sel!==null?sel:hover;
+    edges.forEach(e=>{
+      const A=nodes[e.a],B=nodes[e.b];
+      const inv= focus!==null && e.a!==focus && e.b!==focus;
+      const w=0.4+Math.max(0,e.s)*4.2;
+      ctx.strokeStyle= inv? 'rgba(255,255,255,.04)'
+        : `rgba(${e.s>0.25?'70,227,203':'155,140,255'},${0.10+e.s*0.6})`;
+      ctx.lineWidth=w;
+      ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();
+    });
+    nodes.forEach(n=>{
+      const dim= focus!==null && focus!==n.i &&
+        !edges.some(e=>(e.a===focus&&e.b===n.i)||(e.b===focus&&e.a===n.i));
+      ctx.globalAlpha=dim?0.28:1;
+      // glow
+      const c=colorOf[n.name];
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,7);
+      const g=ctx.createRadialGradient(n.x,n.y,1,n.x,n.y,n.r);
+      g.addColorStop(0,c);g.addColorStop(1,c+'cc');
+      ctx.fillStyle=g;ctx.shadowColor=c;ctx.shadowBlur=focus===n.i?22:10;ctx.fill();
+      ctx.shadowBlur=0;
+      if(n.you){ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();}
+      ctx.globalAlpha=dim?0.35:1;
+      ctx.fillStyle='#f3ecdd';ctx.font='600 12px Inter,sans-serif';ctx.textAlign='center';
+      ctx.fillText(SHORT(n.name),n.x,n.y+n.r+15);
+      ctx.globalAlpha=1;
+    });
+  }
+  let cool=0;
+  function loop(){ if(cool<260){for(let s=0;s<2;s++)tick();cool++;} draw(); raf=requestAnimationFrame(loop);}
+  loop();
+  // info panel
+  function showInfo(idx){
+    const info=document.getElementById('ginfo');
+    if(idx===null){info.innerHTML='';return;}
+    const name=DATA.players[idx];
+    const tw=DATA.twins.find(t=>t.name===name);
+    let html=`<h4 style="color:${colorOf[name]}">${name}</h4>`;
+    html+=`<div class="pair">total <b style="color:#ffae57">${tot[name]}</b> pts · rank ${DATA.standings.findIndex(s=>s.name===name)+1}</div>`;
+    if(tw){html+=`<div class="pair">taste twin <b>${tw.twin}</b> (${tw.twin_r})</div>
+      <div class="pair">polar opposite <i>${tw.nemesis}</i> (${tw.nemesis_r})</div>`;}
+    info.innerHTML=html;
+  }
+  // interaction
+  function pos(ev){const r=cv.getBoundingClientRect();const t=ev.touches?ev.touches[0]:ev;
+    return{x:t.clientX-r.left,y:t.clientY-r.top};}
+  function pick(p){let best=null,bd=1e9;nodes.forEach(n=>{const d=(n.x-p.x)**2+(n.y-p.y)**2;
+    if(d<(n.r+8)**2&&d<bd){bd=d;best=n;}});return best;}
+  cv.addEventListener('mousemove',e=>{const p=pos(e);
+    if(drag){drag.x=p.x;drag.y=p.y;drag.vx=0;drag.vy=0;cool=Math.min(cool,250);return;}
+    const n=pick(p);hover=n?n.i:null;cv.style.cursor=n?'pointer':'grab';
+    if(sel===null)showInfo(hover);});
+  cv.addEventListener('mousedown',e=>{const n=pick(pos(e));if(n){drag=n;}});
+  window.addEventListener('mouseup',()=>{drag=null;});
+  cv.addEventListener('click',e=>{const n=pick(pos(e));
+    sel=(n&&sel===n.i)?null:(n?n.i:null);showInfo(sel!==null?sel:hover);cool=Math.min(cool,240);});
+  cv.addEventListener('touchstart',e=>{const n=pick(pos(e));if(n){drag=n;sel=n.i;showInfo(n.i);}e.preventDefault();},{passive:false});
+  cv.addEventListener('touchmove',e=>{if(drag){const p=pos(e);drag.x=p.x;drag.y=p.y;drag.vx=0;drag.vy=0;cool=Math.min(cool,250);}e.preventDefault();},{passive:false});
+  cv.addEventListener('touchend',()=>{drag=null;});
+  window.addEventListener('resize',()=>{if(current==='graph'){size();cool=0;}});
+}
+
+/* ---------- AFFINITY HEATMAP ---------- */
+function renderHeat(){
+  const A=DATA.affinity,P=DATA.players,N=P.length;
+  let max=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(i!==j)max=Math.max(max,A[i][j]);
+  let h='<tr><th></th>';
+  P.forEach(p=>h+=`<th class="col"><span>${SHORT(p)}</span></th>`);h+='</tr>';
+  for(let i=0;i<N;i++){
+    h+=`<tr><th class="rowh" title="${P[i]}">${SHORT(P[i])}</th>`;
+    for(let j=0;j<N;j++){
+      if(i===j){h+=`<td class="cell diag">·</td>`;continue;}
+      const v=A[i][j],t=v/max;
+      const bg=`rgba(255,138,43,${(t*0.92).toFixed(3)})`;
+      const col=t>0.5?'#1a1006':'rgba(243,236,221,.82)';
+      h+=`<td class="cell" style="background:${bg};color:${col}" title="${P[i]} → ${P[j]}: ${v} pts">${v||''}</td>`;
+    }
+    h+='</tr>';
+  }
+  document.getElementById('heat').innerHTML=h;
+}
+
+/* ---------- ROUNDS ---------- */
+function renderRounds(){
+  const sel=document.getElementById('rsel');
+  sel.innerHTML=DATA.rounds.map((r,i)=>
+    `<button class="rchip ${i===0?'on':''}" data-i="${i}">${r.name}</button>`).join('');
+  sel.querySelectorAll('.rchip').forEach(c=>c.onclick=()=>{
+    sel.querySelectorAll('.rchip').forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');showRound(+c.dataset.i);});
+  showRound(0);
+}
+function showRound(i){
+  const rr=DATA.round_results[i];
+  document.getElementById('rtheme').innerHTML=
+    `<div class="rtheme"><div class="t">${rr.name}</div>${rr.desc?`<div class="d">${rr.desc}</div>`:''}</div>`;
+  document.getElementById('rsongs').innerHTML=rr.songs.map((s,k)=>
+    `<div class="song ${k===0?'win':''}">
+      <div class="pos">${k===0?'★':k+1}</div>
+      <div style="min-width:0"><div class="ti">${s.title}</div>
+        <div class="ar">${s.artist} · <span class="by">${s.submitter}</span></div></div>
+      <div class="pp">${s.points}</div></div>`).join('');
+}
+
+/* ---------- SUPERLATIVES ---------- */
+function renderSongs(){
+  const top=[...DATA.songs].sort((a,b)=>b.points-a.points).slice(0,6);
+  document.getElementById('topsongs').innerHTML=top.map((s,i)=>
+    `<div class="card"><div class="kick">#${i+1} · ${s.round}</div>
+      <div class="bigsong"><div class="ti">${s.title}</div><div class="v amber">${s.points}</div></div>
+      <div class="subline">${s.artist} · <span class="by">${s.submitter}</span></div>
+      <div class="split"><div class="hi" style="width:${s.threes/(s.threes+s.zeros||1)*100}%"></div>
+        <div class="lo" style="width:${s.zeros/(s.threes+s.zeros||1)*100}%"></div></div>
+      <div class="splitk"><span class="cyan">${s.threes}× top vote</span><span class="mag">${s.zeros}× zero</span></div>
+    </div>`).join('');
+  // polarizing: high std, decent vote count, at least a couple 3s AND zeros
+  const pol=[...DATA.songs].filter(s=>s.threes>=1&&s.zeros>=3)
+    .sort((a,b)=>b.std-a.std).slice(0,6);
+  document.getElementById('polar').innerHTML=pol.map(s=>
+    `<div class="card"><div class="kick">σ ${s.std} · ${s.round}</div>
+      <div class="bigsong"><div class="ti">${s.title}</div><div class="v mag">${s.points}</div></div>
+      <div class="subline">${s.artist} · <span class="by">${s.submitter}</span></div>
+      <div class="split"><div class="hi" style="width:${s.threes/(s.threes+s.zeros)*100}%"></div>
+        <div class="lo" style="width:${s.zeros/(s.threes+s.zeros)*100}%"></div></div>
+      <div class="splitk"><span class="cyan">${s.threes} loved it</span><span class="mag">${s.zeros} left it</span></div>
+    </div>`).join('');
+}
+
+/* ---------- PERSONAS ---------- */
+function renderPersonas(){
+  const con=DATA.contrarian,cmax=con[0].score;
+  const km=[...DATA.kingmaker].sort((a,b)=>b.rate-a.rate);
+  const conHTML=con.map(c=>`<div class="barrow">
+     <div class="nm">${c.name}</div>
+     <div class="bar"><div class="bf" style="width:${c.score/cmax*100}%;background:var(--magenta)"></div></div>
+     <div class="vv mag">${c.score}</div></div>`).join('');
+  const kmHTML=km.map(k=>`<div class="barrow">
+     <div class="nm">${k.name}</div>
+     <div class="bar"><div class="bf" style="width:${k.rate*100}%;background:var(--amber)"></div></div>
+     <div class="vv amber">${Math.round(k.rate*100)}%</div></div>`).join('');
+  document.getElementById('persrow').innerHTML=
+    `<div class="pcard"><h4 class="mag">⟂ Contrarian Index</h4>
+       <div class="kick" style="margin:-6px 0 14px">avg distance from the room on every song</div>${conHTML}</div>
+     <div class="pcard"><h4 class="amber">♚ Kingmaker Rate</h4>
+       <div class="kick" style="margin:-6px 0 14px">how often their 3-point pick won the round</div>${kmHTML}</div>`;
+  document.getElementById('twins').innerHTML=DATA.twins.map(t=>
+    `<div class="pcard">
+       <h4 style="color:${colorOf[t.name]}">${t.name}</h4>
+       <div class="tw"><span class="lab cyan">Taste twin</span><span><span class="nm">${t.twin}</span> <span class="r cyan">${t.twin_r}</span></span></div>
+       <div class="tw"><span class="lab mag">Polar opposite</span><span><span class="nm">${t.nemesis}</span> <span class="r mag">${t.nemesis_r}</span></span></div>
+     </div>`).join('');
+}
+
+const RENDER={standings:renderStandings,race:renderRace,affinity:renderHeat,
+  rounds:renderRounds,songs:renderSongs,personas:renderPersonas};
+renderStandings();
+</script>
+</body>
+</html>
